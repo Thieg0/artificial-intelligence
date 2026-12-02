@@ -5,8 +5,15 @@ import os, re, json, itertools
 PESO={'alta':10,'media':5,'baixa':2}
 def fmt(m): return f'{m//60:02d}:{m%60:02d}'
 # ---------- 1. Interpretacao (LLM ou fallback) ----------
+PERFIL=("Perfil do usuario (use estes padroes quando o pedido nao disser o contrario): "
+        "o expediente comeca as 14:00; 'N horas disponiveis' => janela=[840, 840+N*60] (minutos desde 00:00). "
+        "Tarefas conhecidas, com id fixo: A='Preparar aula' (90 min, alta, prazo hoje); "
+        "B='Corrigir trabalhos' (120 min, media, prazo amanha); "
+        "C='Reuniao de pesquisa' (60 min, alta, prazo hoje, fixa=[960,1020], ou seja 16:00-17:00); "
+        "D='Revisar artigo' (60 min, baixa, prazo semana). "
+        "Se o pedido citar outra duracao, prioridade ou prazo, o pedido prevalece sobre o perfil.")
 PROMPT=("Converta o pedido em JSON {janela:[inicio_min,fim_min], tarefas:[{id,nome,dur_min,prioridade(alta|media|baixa),"
-        "prazo(hoje|amanha|semana),fixa:[ini_min,fim_min]|null}]}. Responda somente o JSON.")
+        "prazo(hoje|amanha|semana),fixa:[ini_min,fim_min]|null}]}. Inclua so as tarefas pedidas. "+PERFIL+" Responda somente o JSON.")
 def _extrair_json(txt):
     """Modelos com raciocinio podem devolver cercas de codigo ou texto extra: pega o primeiro objeto JSON."""
     txt=re.sub(r"```(?:json)?","",txt)
@@ -18,12 +25,12 @@ def interpretar_llm(texto):
     if os.environ.get("MIMO_API_KEY"):          # Xiaomi MiMo (API compativel com OpenAI)
         from openai import OpenAI
         c=OpenAI(api_key=os.environ["MIMO_API_KEY"],base_url=os.environ.get("MIMO_BASE_URL","https://api.xiaomimimo.com/v1"))
-        r=c.chat.completions.create(model=os.environ.get("MODELO","mimo-v2.6-pro"),messages=[{"role":"user","content":msg}])
+        r=c.chat.completions.create(model=os.environ.get("MODELO","mimo-v2.6-pro"),messages=[{"role":"user","content":msg}],temperature=0)
         return _extrair_json(r.choices[0].message.content),"llm:mimo"
     if os.environ.get("GEMINI_API_KEY"):        # Google Gemini (endpoint compativel com OpenAI)
         from openai import OpenAI
         c=OpenAI(api_key=os.environ["GEMINI_API_KEY"],base_url="https://generativelanguage.googleapis.com/v1beta/openai/")
-        r=c.chat.completions.create(model=os.environ.get("MODELO","gemini-2.5-flash"),messages=[{"role":"user","content":msg}])
+        r=c.chat.completions.create(model=os.environ.get("MODELO","gemini-3.5-flash-lite"),messages=[{"role":"user","content":msg}],temperature=0)
         return _extrair_json(r.choices[0].message.content),"llm:gemini"
     import anthropic                            # Claude (exige ANTHROPIC_API_KEY)
     r=anthropic.Anthropic().messages.create(model=os.environ.get("MODELO","claude-sonnet-4-5"),max_tokens=800,
