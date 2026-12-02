@@ -24,5 +24,5 @@ python3 q10_busca.py
 python3 q7_demo.py
 ```
 As questoes 9 e 15 usam o reasoner HermiT via Owlready2 e precisam de Java instalado.
-A questao 12 funciona offline (interpretador por regras); para usar o LLM, defina `ANTHROPIC_API_KEY`.
+A questao 12 funciona offline (interpretador por regras); para usar um LLM defina `MIMO_API_KEY` (Xiaomi MiMo, modelo `mimo-v2.6-pro`), `GEMINI_API_KEY` ou `ANTHROPIC_API_KEY`; `MODELO` troca o nome do modelo.
 Os dados medicos (Q7, Q8) sao ficticios, para fins educacionais.

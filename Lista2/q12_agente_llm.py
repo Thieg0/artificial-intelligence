@@ -1,17 +1,34 @@
 """Q12: Assistente de planejamento academico — agente LLM com ferramentas, verificador e explicabilidade.
 Fluxo: texto livre -> [LLM interpreta em JSON] -> [ferramenta: planejador exato] -> [verificador de restricoes] -> [explicacao com rastro].
-Sem ANTHROPIC_API_KEY, usa um interpretador por regras (modo offline) para a demonstracao rodar."""
+Com MIMO_API_KEY, GEMINI_API_KEY ou ANTHROPIC_API_KEY usa um LLM; sem chave, usa um interpretador por regras (modo offline)."""
 import os, re, json, itertools
 PESO={'alta':10,'media':5,'baixa':2}
 def fmt(m): return f'{m//60:02d}:{m%60:02d}'
 # ---------- 1. Interpretacao (LLM ou fallback) ----------
 PROMPT=("Converta o pedido em JSON {janela:[inicio_min,fim_min], tarefas:[{id,nome,dur_min,prioridade(alta|media|baixa),"
         "prazo(hoje|amanha|semana),fixa:[ini_min,fim_min]|null}]}. Responda somente o JSON.")
+def _extrair_json(txt):
+    """Modelos com raciocinio podem devolver cercas de codigo ou texto extra: pega o primeiro objeto JSON."""
+    txt=re.sub(r"```(?:json)?","",txt)
+    i,f=txt.find("{"),txt.rfind("}")
+    return json.loads(txt[i:f+1])
 def interpretar_llm(texto):
-    import anthropic
-    c=anthropic.Anthropic(); r=c.messages.create(model=os.environ.get('MODELO','claude-sonnet-4-5'),max_tokens=800,
-        messages=[{'role':'user','content':PROMPT+'\n\nPedido: '+texto}])
-    return json.loads(r.content[0].text)
+    """Provedor escolhido pela variavel de ambiente que estiver definida (ordem: MIMO, GEMINI, ANTHROPIC)."""
+    msg=PROMPT+"\n\nPedido: "+texto
+    if os.environ.get("MIMO_API_KEY"):          # Xiaomi MiMo (API compativel com OpenAI)
+        from openai import OpenAI
+        c=OpenAI(api_key=os.environ["MIMO_API_KEY"],base_url=os.environ.get("MIMO_BASE_URL","https://api.xiaomimimo.com/v1"))
+        r=c.chat.completions.create(model=os.environ.get("MODELO","mimo-v2.6-pro"),messages=[{"role":"user","content":msg}])
+        return _extrair_json(r.choices[0].message.content),"llm:mimo"
+    if os.environ.get("GEMINI_API_KEY"):        # Google Gemini (endpoint compativel com OpenAI)
+        from openai import OpenAI
+        c=OpenAI(api_key=os.environ["GEMINI_API_KEY"],base_url="https://generativelanguage.googleapis.com/v1beta/openai/")
+        r=c.chat.completions.create(model=os.environ.get("MODELO","gemini-2.5-flash"),messages=[{"role":"user","content":msg}])
+        return _extrair_json(r.choices[0].message.content),"llm:gemini"
+    import anthropic                            # Claude (exige ANTHROPIC_API_KEY)
+    r=anthropic.Anthropic().messages.create(model=os.environ.get("MODELO","claude-sonnet-4-5"),max_tokens=800,
+        messages=[{"role":"user","content":msg}])
+    return _extrair_json(r.content[0].text),"llm:claude"
 def interpretar_regras(texto):
     t=texto.lower(); tar=[]
     cat=[('aula',  'Preparar aula',90,'alta','hoje'),('corrig','Corrigir trabalhos',120,'media','amanha'),
@@ -24,9 +41,9 @@ def interpretar_regras(texto):
     horas=mapa.get(h.group(1),4) if h else 4
     return dict(janela=[14*60,14*60+horas*60],tarefas=tar)
 def interpretar(texto):
-    if os.environ.get('ANTHROPIC_API_KEY'):
-        try: return interpretar_llm(texto),'llm'
-        except Exception as e: print('[aviso] LLM indisponivel:',e)
+    if any(os.environ.get(k) for k in ('MIMO_API_KEY','GEMINI_API_KEY','ANTHROPIC_API_KEY')):
+        try: return interpretar_llm(texto)
+        except Exception as e: print('[aviso] LLM indisponivel, usando regras:',e)
     return interpretar_regras(texto),'regras'
 # ---------- 2. Ferramenta: planejador exato (busca em espaco de planos) ----------
 def utilidade(tarefas,feitas):
