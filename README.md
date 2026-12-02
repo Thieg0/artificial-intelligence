@@ -8,7 +8,7 @@ Os relatórios com as respostas completas de cada lista ficam em documentos à p
 
 | Pasta | Lista | O que tem |
 | --- | --- | --- |
-| [`Lista1/`](Lista1) | Lista 1 (AB1) | Aprendizado supervisionado: árvores de decisão (ID3, C4.5, CART) implementadas do zero, scikit-learn, IBM HR Attrition, regras PRISM e um shell de sistema baseado em conhecimento (`shell_sbc/`). |
+| [`Lista1/`](Lista1) | Lista 1 | Aprendizado supervisionado: árvores de decisão (ID3, C4.5, CART) implementadas do zero, scikit-learn, IBM HR Attrition, regras PRISM e um shell de sistema baseado em conhecimento (`shell_sbc/`). |
 | [`Lista2/`](Lista2) | Lista 2 (AB2) | Representação de conhecimento e raciocínio: KNN, ELIZA, lógica fuzzy, raciocínio baseado em casos, rede bayesiana, ontologias OWL com HermiT, busca (DFS, BFS, UCS, A*), planejador, agente com LLM, atenção em Transformers, grafo de conhecimento (Cypher/Neo4j). |
 
 Cada pasta tem o seu próprio `README.md`, com a tabela questão por arquivo e as instruções de execução.
