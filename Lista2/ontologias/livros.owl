@@ -1,0 +1,622 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/livros.owl"
+         xmlns="http://example.org/livros.owl#">
+
+<owl:Ontology rdf:about="http://example.org/livros.owl"/>
+
+<owl:ObjectProperty rdf:about="#escritoPor">
+  <rdfs:domain rdf:resource="#Livro"/>
+  <rdfs:range rdf:resource="#Autor"/>
+  <owl:inverseOf rdf:resource="#escreveu"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#escreveu">
+  <owl:inverseOf rdf:resource="#escritoPor"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#temGenero">
+  <rdfs:domain rdf:resource="#Livro"/>
+  <rdfs:range rdf:resource="#Genero"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#publicadoPor">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Livro"/>
+  <rdfs:range rdf:resource="#Editora"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#escritoEm">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Livro"/>
+  <rdfs:range rdf:resource="#Idioma"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#temNivel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Livro"/>
+  <rdfs:range rdf:resource="#NivelLeitura"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#prefereGenero">
+  <rdfs:domain rdf:resource="#Leitor"/>
+  <rdfs:range rdf:resource="#Genero"/>
+  <owl:inverseOf rdf:resource="#ePreferidoPor"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#ePreferidoPor">
+  <owl:inverseOf rdf:resource="#prefereGenero"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#prefereAutor">
+  <rdfs:domain rdf:resource="#Leitor"/>
+  <rdfs:range rdf:resource="#Autor"/>
+  <owl:inverseOf rdf:resource="#autorPreferidoPor"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#autorPreferidoPor">
+  <owl:inverseOf rdf:resource="#prefereAutor"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#leu">
+  <rdfs:domain rdf:resource="#Leitor"/>
+  <rdfs:range rdf:resource="#Livro"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#leEm">
+  <rdfs:domain rdf:resource="#Leitor"/>
+  <rdfs:range rdf:resource="#Idioma"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#temNivelLeitura">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Leitor"/>
+  <rdfs:range rdf:resource="#NivelLeitura"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#precedeNaSerie">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+  <rdfs:domain rdf:resource="#Livro"/>
+  <rdfs:range rdf:resource="#Livro"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#similarA">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#SymmetricProperty"/>
+  <rdfs:domain rdf:resource="#Livro"/>
+  <rdfs:range rdf:resource="#Livro"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#adequadoPara">
+  <rdfs:domain rdf:resource="#Livro"/>
+  <rdfs:range rdf:resource="#Leitor"/>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#temGenero"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#ePreferidoPor"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+  <owl:propertyChainAxiom>
+    <rdf:Description>
+      <rdf:first rdf:resource="#escritoPor"/>
+      <rdf:rest>
+        <rdf:Description>
+          <rdf:first rdf:resource="#autorPreferidoPor"/>
+          <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+        </rdf:Description>
+      </rdf:rest>
+    </rdf:Description>
+  </owl:propertyChainAxiom>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#titulo">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Livro"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#numPaginas">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Livro"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#anoPublicacao">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Livro"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#notaMedia">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Livro"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#nomeLeitor">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Leitor"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#idade">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Leitor"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Livro">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Ficcao">
+  <rdfs:subClassOf rdf:resource="#Livro"/>
+  <owl:disjointWith rdf:resource="#NaoFiccao"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NaoFiccao">
+  <rdfs:subClassOf rdf:resource="#Livro"/>
+</owl:Class>
+
+<owl:Class rdf:about="#FiccaoCientifica">
+  <rdfs:subClassOf rdf:resource="#Ficcao"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Fantasia">
+  <rdfs:subClassOf rdf:resource="#Ficcao"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Romance">
+  <rdfs:subClassOf rdf:resource="#Ficcao"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Tecnico">
+  <rdfs:subClassOf rdf:resource="#NaoFiccao"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Biografia">
+  <rdfs:subClassOf rdf:resource="#NaoFiccao"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Autor">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Leitor">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Genero">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Editora">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Idioma">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#NivelLeitura">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#LivroCurto">
+  <rdfs:subClassOf rdf:resource="#Livro"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Livro"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#numPaginas"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">260</xsd:maxInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#LivroLongo">
+  <rdfs:subClassOf rdf:resource="#Livro"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Livro"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#numPaginas"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">600</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#BemAvaliado">
+  <rdfs:subClassOf rdf:resource="#Livro"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Livro"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#notaMedia"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:minInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.3</xsd:minInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#LivroDeIA">
+  <rdfs:subClassOf rdf:resource="#Livro"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Classico">
+  <rdfs:subClassOf rdf:resource="#Livro"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Livro"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#anoPublicacao"/>
+          <owl:someValuesFrom>
+            <rdfs:Datatype>
+              <owl:onDatatype rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+              <owl:withRestrictions>
+                <rdf:Description>
+                  <rdf:first>
+                    <rdf:Description>
+                      <xsd:maxInclusive rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1970</xsd:maxInclusive>
+                    </rdf:Description>
+                  </rdf:first>
+                  <rdf:rest rdf:resource="http://www.w3.org/1999/02/22-rdf-syntax-ns#nil"/>
+                </rdf:Description>
+              </owl:withRestrictions>
+            </rdfs:Datatype>
+          </owl:someValuesFrom>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#LeitorIniciante">
+  <rdfs:subClassOf rdf:resource="#Leitor"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Leitor"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#temNivelLeitura"/>
+          <owl:hasValue rdf:resource="#Iniciante"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:Class rdf:about="#LivroAcessivel">
+  <rdfs:subClassOf rdf:resource="#Livro"/>
+  <owl:equivalentClass>
+    <owl:Class>
+      <owl:intersectionOf rdf:parseType="Collection">
+        <rdf:Description rdf:about="#Livro"/>
+        <owl:Restriction>
+          <owl:onProperty rdf:resource="#temNivel"/>
+          <owl:hasValue rdf:resource="#Iniciante"/>
+        </owl:Restriction>
+      </owl:intersectionOf>
+    </owl:Class>
+  </owl:equivalentClass>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Iniciante">
+  <rdf:type rdf:resource="#NivelLeitura"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Intermediario">
+  <rdf:type rdf:resource="#NivelLeitura"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Avancado">
+  <rdf:type rdf:resource="#NivelLeitura"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Portugues">
+  <rdf:type rdf:resource="#Idioma"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ingles">
+  <rdf:type rdf:resource="#Idioma"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GeneroFiccaoCientifica">
+  <rdf:type rdf:resource="#Genero"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GeneroFantasia">
+  <rdf:type rdf:resource="#Genero"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GeneroRomance">
+  <rdf:type rdf:resource="#Genero"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GeneroTecnologia">
+  <rdf:type rdf:resource="#Genero"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#GeneroBiografia">
+  <rdf:type rdf:resource="#Genero"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Aleph">
+  <rdf:type rdf:resource="#Editora"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Pearson">
+  <rdf:type rdf:resource="#Editora"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Companhia">
+  <rdf:type rdf:resource="#Editora"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Asimov">
+  <rdf:type rdf:resource="#Autor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Herbert">
+  <rdf:type rdf:resource="#Autor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Tolkien">
+  <rdf:type rdf:resource="#Autor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RobertMartin">
+  <rdf:type rdf:resource="#Autor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#MachadoDeAssis">
+  <rdf:type rdf:resource="#Autor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Isaacson">
+  <rdf:type rdf:resource="#Autor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RussellNorvig">
+  <rdf:type rdf:resource="#Autor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Orwell">
+  <rdf:type rdf:resource="#Autor"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Fundacao">
+  <rdf:type rdf:resource="#FiccaoCientifica"/>
+  <escritoPor rdf:resource="#Asimov"/>
+  <temGenero rdf:resource="#GeneroFiccaoCientifica"/>
+  <publicadoPor rdf:resource="#Aleph"/>
+  <escritoEm rdf:resource="#Portugues"/>
+  <temNivel rdf:resource="#Iniciante"/>
+  <precedeNaSerie rdf:resource="#EuRobo"/>
+  <similarA rdf:resource="#Duna"/>
+  <similarA rdf:resource="#Livro1984"/>
+  <titulo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Fundação</titulo>
+  <numPaginas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">255</numPaginas>
+  <anoPublicacao rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1951</anoPublicacao>
+  <notaMedia rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.2</notaMedia>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#EuRobo">
+  <rdf:type rdf:resource="#FiccaoCientifica"/>
+  <escritoPor rdf:resource="#Asimov"/>
+  <temGenero rdf:resource="#GeneroFiccaoCientifica"/>
+  <publicadoPor rdf:resource="#Aleph"/>
+  <escritoEm rdf:resource="#Portugues"/>
+  <temNivel rdf:resource="#Iniciante"/>
+  <precedeNaSerie rdf:resource="#Duna"/>
+  <titulo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Eu, Robô</titulo>
+  <numPaginas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">253</numPaginas>
+  <anoPublicacao rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1950</anoPublicacao>
+  <notaMedia rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.1</notaMedia>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Duna">
+  <rdf:type rdf:resource="#FiccaoCientifica"/>
+  <escritoPor rdf:resource="#Herbert"/>
+  <temGenero rdf:resource="#GeneroFiccaoCientifica"/>
+  <publicadoPor rdf:resource="#Aleph"/>
+  <escritoEm rdf:resource="#Portugues"/>
+  <temNivel rdf:resource="#Avancado"/>
+  <titulo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Duna</titulo>
+  <numPaginas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">680</numPaginas>
+  <anoPublicacao rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1965</anoPublicacao>
+  <notaMedia rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.4</notaMedia>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#OHobbit">
+  <rdf:type rdf:resource="#Fantasia"/>
+  <escritoPor rdf:resource="#Tolkien"/>
+  <temGenero rdf:resource="#GeneroFantasia"/>
+  <publicadoPor rdf:resource="#Companhia"/>
+  <escritoEm rdf:resource="#Portugues"/>
+  <temNivel rdf:resource="#Iniciante"/>
+  <titulo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">O Hobbit</titulo>
+  <numPaginas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">310</numPaginas>
+  <anoPublicacao rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1937</anoPublicacao>
+  <notaMedia rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.3</notaMedia>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Livro1984">
+  <rdf:type rdf:resource="#FiccaoCientifica"/>
+  <escritoPor rdf:resource="#Orwell"/>
+  <temGenero rdf:resource="#GeneroFiccaoCientifica"/>
+  <publicadoPor rdf:resource="#Companhia"/>
+  <escritoEm rdf:resource="#Portugues"/>
+  <temNivel rdf:resource="#Intermediario"/>
+  <titulo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">1984</titulo>
+  <numPaginas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">330</numPaginas>
+  <anoPublicacao rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1949</anoPublicacao>
+  <notaMedia rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.4</notaMedia>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#DomCasmurro">
+  <rdf:type rdf:resource="#Romance"/>
+  <escritoPor rdf:resource="#MachadoDeAssis"/>
+  <temGenero rdf:resource="#GeneroRomance"/>
+  <publicadoPor rdf:resource="#Companhia"/>
+  <escritoEm rdf:resource="#Portugues"/>
+  <temNivel rdf:resource="#Intermediario"/>
+  <titulo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Dom Casmurro</titulo>
+  <numPaginas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">256</numPaginas>
+  <anoPublicacao rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1899</anoPublicacao>
+  <notaMedia rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.0</notaMedia>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CleanCode">
+  <rdf:type rdf:resource="#Tecnico"/>
+  <escritoPor rdf:resource="#RobertMartin"/>
+  <temGenero rdf:resource="#GeneroTecnologia"/>
+  <publicadoPor rdf:resource="#Pearson"/>
+  <escritoEm rdf:resource="#Ingles"/>
+  <temNivel rdf:resource="#Intermediario"/>
+  <titulo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Clean Code</titulo>
+  <numPaginas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">464</numPaginas>
+  <anoPublicacao rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2008</anoPublicacao>
+  <notaMedia rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.4</notaMedia>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#AIMA">
+  <rdf:type rdf:resource="#Tecnico"/>
+  <escritoPor rdf:resource="#RussellNorvig"/>
+  <temGenero rdf:resource="#GeneroTecnologia"/>
+  <publicadoPor rdf:resource="#Pearson"/>
+  <escritoEm rdf:resource="#Ingles"/>
+  <temNivel rdf:resource="#Avancado"/>
+  <rdf:type rdf:resource="#LivroDeIA"/>
+  <titulo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Artificial Intelligence: A Modern Approach</titulo>
+  <numPaginas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1152</numPaginas>
+  <anoPublicacao rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2020</anoPublicacao>
+  <notaMedia rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.5</notaMedia>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SteveJobs">
+  <rdf:type rdf:resource="#Biografia"/>
+  <escritoPor rdf:resource="#Isaacson"/>
+  <temGenero rdf:resource="#GeneroBiografia"/>
+  <publicadoPor rdf:resource="#Companhia"/>
+  <escritoEm rdf:resource="#Portugues"/>
+  <temNivel rdf:resource="#Intermediario"/>
+  <titulo rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Steve Jobs</titulo>
+  <numPaginas rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">656</numPaginas>
+  <anoPublicacao rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2011</anoPublicacao>
+  <notaMedia rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">4.3</notaMedia>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Ana">
+  <rdf:type rdf:resource="#Leitor"/>
+  <prefereGenero rdf:resource="#GeneroFiccaoCientifica"/>
+  <leEm rdf:resource="#Portugues"/>
+  <temNivelLeitura rdf:resource="#Iniciante"/>
+  <leu rdf:resource="#Fundacao"/>
+  <nomeLeitor rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ana</nomeLeitor>
+  <idade rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">19</idade>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Bruno">
+  <rdf:type rdf:resource="#Leitor"/>
+  <prefereGenero rdf:resource="#GeneroTecnologia"/>
+  <prefereAutor rdf:resource="#RussellNorvig"/>
+  <leEm rdf:resource="#Portugues"/>
+  <leEm rdf:resource="#Ingles"/>
+  <temNivelLeitura rdf:resource="#Avancado"/>
+  <leu rdf:resource="#CleanCode"/>
+  <nomeLeitor rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bruno</nomeLeitor>
+  <idade rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">34</idade>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Carla">
+  <rdf:type rdf:resource="#Leitor"/>
+  <prefereGenero rdf:resource="#GeneroBiografia"/>
+  <prefereGenero rdf:resource="#GeneroRomance"/>
+  <leEm rdf:resource="#Portugues"/>
+  <temNivelLeitura rdf:resource="#Intermediario"/>
+  <nomeLeitor rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Carla</nomeLeitor>
+  <idade rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">45</idade>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Davi">
+  <rdf:type rdf:resource="#Leitor"/>
+  <prefereGenero rdf:resource="#GeneroFantasia"/>
+  <leEm rdf:resource="#Portugues"/>
+  <temNivelLeitura rdf:resource="#Iniciante"/>
+  <nomeLeitor rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Davi</nomeLeitor>
+  <idade rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">16</idade>
+</owl:NamedIndividual>
+
+<owl:AllDisjointClasses>
+  <owl:members rdf:parseType="Collection">
+    <rdf:Description rdf:about="#Livro"/>
+    <rdf:Description rdf:about="#Autor"/>
+    <rdf:Description rdf:about="#Leitor"/>
+    <rdf:Description rdf:about="#Genero"/>
+    <rdf:Description rdf:about="#Editora"/>
+    <rdf:Description rdf:about="#Idioma"/>
+    <rdf:Description rdf:about="#NivelLeitura"/>
+  </owl:members>
+</owl:AllDisjointClasses>
+
+
+</rdf:RDF>

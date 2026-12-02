@@ -1,0 +1,8 @@
+numpy
+pandas
+matplotlib
+networkx
+scikit-fuzzy
+pgmpy
+owlready2
+anthropic   # opcional, apenas para o modo LLM da questao 12
