@@ -1,0 +1,1153 @@
+{
+ "n": 1470,
+ "n_atributos": 30,
+ "balanco": {
+  "No": 1233,
+  "Yes": 237
+ },
+ "treino": 1029,
+ "teste": 441,
+ "baseline_acuracia_sempre_No": 0.8390022675736961,
+ "q3": {
+  "melhores_parametros": {
+   "class_weight": "balanced",
+   "criterion": "entropy",
+   "max_depth": 3,
+   "min_samples_leaf": 20
+  },
+  "f1_cv_treino": 0.42858111632759516,
+  "teste": {
+   "acuracia": 0.7233560090702947,
+   "precision": 0.32167832167832167,
+   "recall": 0.647887323943662,
+   "f1": 0.42990654205607476,
+   "matriz": {
+    "tn": 273,
+    "fp": 97,
+    "fn": 25,
+    "tp": 46
+   }
+  },
+  "treino_metricas": {
+   "acuracia": 0.7016520894071915,
+   "precision": 0.3047091412742382,
+   "recall": 0.6626506024096386,
+   "f1": 0.4174573055028463,
+   "matriz": {
+    "tn": 612,
+    "fp": 251,
+    "fn": 56,
+    "tp": 110
+   }
+  },
+  "profundidade": 3,
+  "folhas": 7,
+  "cv5_base_toda": {
+   "accuracy": [
+    0.7795918367346938,
+    0.020225943873902752
+   ],
+   "precision": [
+    0.3780900691348453,
+    0.03464965138806751
+   ],
+   "recall": [
+    0.5573581560283689,
+    0.04398771440025089
+   ],
+   "f1": [
+    0.4496204561274154,
+    0.0337689539354956
+   ]
+  },
+  "importancias": [
+   [
+    "TotalWorkingYears",
+    0.3749088480128642
+   ],
+   [
+    "OverTime=No",
+    0.27870450495424987
+   ],
+   [
+    "MonthlyIncome",
+    0.275031766789296
+   ],
+   [
+    "JobRole=Research Scientist",
+    0.056180210950290126
+   ],
+   [
+    "Age",
+    0.015174669293299897
+   ]
+  ],
+  "regras": [
+   {
+    "conds": [
+     "TotalWorkingYears ≤ 2.5",
+     "JobRole ≠ Research Scientist",
+     "Age ≤ 28.5"
+    ],
+    "classe": "Yes",
+    "n": 33,
+    "yes": 26,
+    "no": 7,
+    "p_yes": 0.7878787878787878
+   },
+   {
+    "conds": [
+     "TotalWorkingYears ≤ 2.5",
+     "JobRole ≠ Research Scientist",
+     "Age > 28.5"
+    ],
+    "classe": "Yes",
+    "n": 22,
+    "yes": 11,
+    "no": 11,
+    "p_yes": 0.5
+   },
+   {
+    "conds": [
+     "TotalWorkingYears ≤ 2.5",
+     "JobRole = Research Scientist"
+    ],
+    "classe": "Yes",
+    "n": 26,
+    "yes": 6,
+    "no": 20,
+    "p_yes": 0.23076923076923078
+   },
+   {
+    "conds": [
+     "TotalWorkingYears > 2.5",
+     "OverTime ≠ No",
+     "MonthlyIncome ≤ 2476.0"
+    ],
+    "classe": "Yes",
+    "n": 33,
+    "yes": 21,
+    "no": 12,
+    "p_yes": 0.6363636363636364
+   },
+   {
+    "conds": [
+     "TotalWorkingYears > 2.5",
+     "OverTime ≠ No",
+     "MonthlyIncome > 2476.0"
+    ],
+    "classe": "Yes",
+    "n": 247,
+    "yes": 46,
+    "no": 201,
+    "p_yes": 0.1862348178137652
+   },
+   {
+    "conds": [
+     "TotalWorkingYears > 2.5",
+     "OverTime = No",
+     "MonthlyIncome ≤ 13026.0"
+    ],
+    "classe": "No",
+    "n": 590,
+    "yes": 56,
+    "no": 534,
+    "p_yes": 0.09491525423728814
+   },
+   {
+    "conds": [
+     "TotalWorkingYears > 2.5",
+     "OverTime = No",
+     "MonthlyIncome > 13026.0"
+    ],
+    "classe": "No",
+    "n": 78,
+    "yes": 0,
+    "no": 78,
+    "p_yes": 0.0
+   }
+  ]
+ },
+ "q4": {
+  "discretizacao": "quantis (4 faixas) para numéricos com >6 valores; demais tratados como categóricos",
+  "padrao": {
+   "n_regras": 74,
+   "media_condicoes": 3.5,
+   "treino": {
+    "acuracia": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "matriz": {
+     "tn": 863,
+     "fp": 0,
+     "fn": 0,
+     "tp": 166
+    }
+   },
+   "teste": {
+    "acuracia": 0.7392290249433107,
+    "precision": 0.2608695652173913,
+    "recall": 0.3380281690140845,
+    "f1": 0.294478527607362,
+    "matriz": {
+     "tn": 302,
+     "fp": 68,
+     "fn": 47,
+     "tp": 24
+    }
+   },
+   "regras": [
+    {
+     "conds": [
+      "MaritalStatus = Single",
+      "OverTime = Yes",
+      "PercentSalaryHike = >18",
+      "Education = 3"
+     ],
+     "classe": 1,
+     "p": 7,
+     "t": 7,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Sales Representative",
+      "WorkLifeBalance = 4"
+     ],
+     "classe": 1,
+     "p": 6,
+     "t": 6,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobInvolvement = 1",
+      "EnvironmentSatisfaction = 1",
+      "BusinessTravel = Travel_Rarely"
+     ],
+     "classe": 1,
+     "p": 6,
+     "t": 6,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "WorkLifeBalance = 1",
+      "JobRole = Laboratory Technician",
+      "BusinessTravel = Travel_Rarely"
+     ],
+     "classe": 1,
+     "p": 6,
+     "t": 6,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "OverTime = Yes",
+      "MonthlyIncome = ≤2994",
+      "EnvironmentSatisfaction = 1",
+      "WorkLifeBalance = 3"
+     ],
+     "classe": 1,
+     "p": 5,
+     "t": 5,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "RelationshipSatisfaction = 1",
+      "MonthlyIncome = ≤2994",
+      "JobInvolvement = 2",
+      "Age = ≤30"
+     ],
+     "classe": 1,
+     "p": 5,
+     "t": 5,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobInvolvement = 1",
+      "EducationField = Marketing",
+      "PerformanceRating = 3"
+     ],
+     "classe": 1,
+     "p": 4,
+     "t": 4,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "EducationField = Human Resources",
+      "MaritalStatus = Divorced"
+     ],
+     "classe": 1,
+     "p": 4,
+     "t": 4,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Sales Representative",
+      "BusinessTravel = Travel_Frequently",
+      "MaritalStatus = Single"
+     ],
+     "classe": 1,
+     "p": 4,
+     "t": 4,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Laboratory Technician",
+      "OverTime = Yes",
+      "TotalWorkingYears = ≤6",
+      "HourlyRate = (47, 65]"
+     ],
+     "classe": 1,
+     "p": 4,
+     "t": 4,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "StockOptionLevel = 0",
+      "YearsSinceLastPromotion = >3",
+      "YearsInCurrentRole = ≤2",
+      "JobRole = Research Scientist"
+     ],
+     "classe": 1,
+     "p": 4,
+     "t": 4,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "OverTime = Yes",
+      "MonthlyIncome = ≤2994",
+      "JobInvolvement = 1",
+      "Education = 4"
+     ],
+     "classe": 1,
+     "p": 3,
+     "t": 3,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "MaritalStatus = Single",
+      "WorkLifeBalance = 1",
+      "NumCompaniesWorked = >4"
+     ],
+     "classe": 1,
+     "p": 3,
+     "t": 3,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "MonthlyIncome = ≤2994",
+      "OverTime = Yes",
+      "DailyRate = ≤479",
+      "BusinessTravel = Travel_Frequently"
+     ],
+     "classe": 1,
+     "p": 3,
+     "t": 3,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "OverTime = Yes",
+      "Age = ≤30",
+      "TrainingTimesLastYear = >3",
+      "JobInvolvement = 3"
+     ],
+     "classe": 1,
+     "p": 3,
+     "t": 3,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "MaritalStatus = Single",
+      "OverTime = Yes",
+      "EducationField = Marketing",
+      "NumCompaniesWorked = >4"
+     ],
+     "classe": 1,
+     "p": 3,
+     "t": 3,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "MaritalStatus = Single",
+      "JobSatisfaction = 1",
+      "YearsInCurrentRole = (2, 3]",
+      "JobInvolvement = 2"
+     ],
+     "classe": 1,
+     "p": 3,
+     "t": 3,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Sales Executive",
+      "StockOptionLevel = 3",
+      "JobLevel = 3"
+     ],
+     "classe": 1,
+     "p": 3,
+     "t": 3,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "OverTime = Yes",
+      "DistanceFromHome = >14",
+      "EducationField = Marketing",
+      "WorkLifeBalance = 3"
+     ],
+     "classe": 1,
+     "p": 3,
+     "t": 3,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "MaritalStatus = Single",
+      "JobSatisfaction = 2",
+      "JobInvolvement = 4",
+      "Gender = Female"
+     ],
+     "classe": 1,
+     "p": 3,
+     "t": 3,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "MaritalStatus = Single",
+      "DailyRate = ≤479",
+      "MonthlyRate = >21016",
+      "YearsWithCurrManager = (2, 3]"
+     ],
+     "classe": 1,
+     "p": 3,
+     "t": 3,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobInvolvement = 1",
+      "WorkLifeBalance = 1"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "OverTime = Yes",
+      "Age = ≤30",
+      "JobRole = Sales Representative"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "OverTime = Yes",
+      "JobRole = Laboratory Technician",
+      "WorkLifeBalance = 1"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "OverTime = Yes",
+      "Age = ≤30",
+      "NumCompaniesWorked = (1, 2]"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "OverTime = Yes",
+      "Age = ≤30",
+      "NumCompaniesWorked = (2, 4]",
+      "Gender = Female"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "MonthlyIncome = ≤2994",
+      "Education = 5",
+      "DailyRate = ≤479"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Sales Representative",
+      "JobSatisfaction = 1",
+      "EducationField = Marketing"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Laboratory Technician",
+      "RelationshipSatisfaction = 1",
+      "WorkLifeBalance = 4",
+      "Age = (30, 36]"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "MaritalStatus = Single",
+      "JobRole = Sales Representative",
+      "RelationshipSatisfaction = 2"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Laboratory Technician",
+      "Age = ≤30",
+      "PerformanceRating = 4",
+      "HourlyRate = ≤47"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "RelationshipSatisfaction = 1",
+      "BusinessTravel = Travel_Frequently",
+      "JobRole = Healthcare Representative"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Sales Executive",
+      "WorkLifeBalance = 1",
+      "JobInvolvement = 2"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Laboratory Technician",
+      "OverTime = Yes",
+      "EducationField = Technical Degree",
+      "Age = ≤30"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Sales Executive",
+      "JobInvolvement = 1",
+      "DailyRate = ≤479"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "MaritalStatus = Single",
+      "JobRole = Sales Representative",
+      "YearsSinceLastPromotion = ≤0",
+      "EducationField = Medical"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "EnvironmentSatisfaction = 1",
+      "Department = Human Resources",
+      "EducationField = Technical Degree"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "NumCompaniesWorked = >4",
+      "JobSatisfaction = 1",
+      "JobRole = Laboratory Technician",
+      "Age = ≤30"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "OverTime = Yes",
+      "NumCompaniesWorked = >4",
+      "JobRole = Manager",
+      "Gender = Male"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "DistanceFromHome = >14",
+      "EnvironmentSatisfaction = 1",
+      "JobSatisfaction = 1",
+      "EducationField = Life Sciences"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Laboratory Technician",
+      "RelationshipSatisfaction = 1",
+      "EnvironmentSatisfaction = 4",
+      "MaritalStatus = Single"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "OverTime = Yes",
+      "DailyRate = (479, 805]",
+      "JobRole = Manufacturing Director",
+      "HourlyRate = (47, 65]"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "MaritalStatus = Single",
+      "EnvironmentSatisfaction = 1",
+      "WorkLifeBalance = 4",
+      "HourlyRate = ≤47"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "OverTime = Yes",
+      "Education = 1",
+      "RelationshipSatisfaction = 1",
+      "DistanceFromHome = (2, 7]"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "DistanceFromHome = >14",
+      "YearsSinceLastPromotion = (1, 3]",
+      "PerformanceRating = 4"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "PercentSalaryHike = (14, 18]",
+      "Education = 2",
+      "RelationshipSatisfaction = 1",
+      "DistanceFromHome = (2, 7]"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "NumCompaniesWorked = >4",
+      "TotalWorkingYears = ≤6",
+      "MonthlyRate = (14506, 21016]",
+      "DailyRate = (805, 1157]"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobSatisfaction = 1",
+      "NumCompaniesWorked = >4",
+      "StockOptionLevel = 0",
+      "Age = (30, 36]"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "YearsSinceLastPromotion = >3",
+      "DailyRate = (479, 805]",
+      "Age = >43",
+      "MonthlyRate = (8053, 14506]",
+      "Gender = Male"
+     ],
+     "classe": 1,
+     "p": 2,
+     "t": 2,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Sales Representative",
+      "StockOptionLevel = 3"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Laboratory Technician",
+      "JobLevel = 3",
+      "DistanceFromHome = ≤2"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "RelationshipSatisfaction = 1",
+      "WorkLifeBalance = 4",
+      "Education = 1"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "MonthlyIncome = ≤2994",
+      "EducationField = Human Resources",
+      "DistanceFromHome = >14"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "StockOptionLevel = 0",
+      "MaritalStatus = Divorced",
+      "EnvironmentSatisfaction = 2"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "NumCompaniesWorked = >4",
+      "EducationField = Other",
+      "BusinessTravel = Non-Travel"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Laboratory Technician",
+      "MaritalStatus = Single",
+      "TotalWorkingYears = ≤6",
+      "BusinessTravel = Non-Travel"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "NumCompaniesWorked = >4",
+      "TotalWorkingYears = (10, 15]",
+      "YearsInCurrentRole = (2, 3]"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "EnvironmentSatisfaction = 1",
+      "EducationField = Marketing",
+      "Age = (36, 43]"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "RelationshipSatisfaction = 1",
+      "WorkLifeBalance = 4",
+      "StockOptionLevel = 2"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "EnvironmentSatisfaction = 1",
+      "WorkLifeBalance = 4",
+      "EducationField = Marketing"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "OverTime = Yes",
+      "RelationshipSatisfaction = 1",
+      "EducationField = Technical Degree",
+      "Age = >43"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "DistanceFromHome = >14",
+      "EnvironmentSatisfaction = 1",
+      "EducationField = Other",
+      "Age = (30, 36]"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "StockOptionLevel = 0",
+      "YearsInCurrentRole = >7",
+      "JobInvolvement = 1",
+      "Department = Sales"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "MaritalStatus = Single",
+      "YearsInCurrentRole = >7",
+      "JobInvolvement = 4",
+      "Age = (30, 36]"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "PercentSalaryHike = (14, 18]",
+      "WorkLifeBalance = 1",
+      "TrainingTimesLastYear = >3"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "NumCompaniesWorked = >4",
+      "JobRole = Healthcare Representative",
+      "BusinessTravel = Travel_Frequently"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Laboratory Technician",
+      "TotalWorkingYears = ≤6",
+      "Age = >43",
+      "DistanceFromHome = >14"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobLevel = 5",
+      "MonthlyRate = >21016",
+      "DailyRate = ≤479",
+      "Department = Research & Development"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Laboratory Technician",
+      "MonthlyRate = ≤8053",
+      "Education = 2",
+      "EnvironmentSatisfaction = 2"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "EnvironmentSatisfaction = 3",
+      "JobRole = Laboratory Technician",
+      "JobSatisfaction = 3",
+      "Age = ≤30"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "PercentSalaryHike = ≤12",
+      "BusinessTravel = Travel_Frequently",
+      "YearsSinceLastPromotion = (1, 3]",
+      "Age = (30, 36]"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "Age = (36, 43]",
+      "JobLevel = 4",
+      "Education = 3",
+      "EducationField = Life Sciences"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Healthcare Representative",
+      "Education = 1",
+      "EnvironmentSatisfaction = 2"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Manufacturing Director",
+      "StockOptionLevel = 2",
+      "EnvironmentSatisfaction = 3"
+     ],
+     "classe": 1,
+     "p": 1,
+     "t": 1,
+     "precisao_treino": 1.0
+    }
+   ]
+  },
+  "cobertura_min_5": {
+   "n_regras": 6,
+   "media_condicoes": 3.3333333333333335,
+   "treino": {
+    "acuracia": 0.8765792031098154,
+    "precision": 1.0,
+    "recall": 0.23493975903614459,
+    "f1": 0.3804878048780488,
+    "matriz": {
+     "tn": 863,
+     "fp": 0,
+     "fn": 127,
+     "tp": 39
+    }
+   },
+   "teste": {
+    "acuracia": 0.8526077097505669,
+    "precision": 0.6363636363636364,
+    "recall": 0.19718309859154928,
+    "f1": 0.3010752688172043,
+    "matriz": {
+     "tn": 362,
+     "fp": 8,
+     "fn": 57,
+     "tp": 14
+    }
+   },
+   "regras": [
+    {
+     "conds": [
+      "MaritalStatus = Single",
+      "OverTime = Yes",
+      "PercentSalaryHike = >18",
+      "Education = 3"
+     ],
+     "classe": 1,
+     "p": 7,
+     "t": 7,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobRole = Sales Representative",
+      "WorkLifeBalance = 4"
+     ],
+     "classe": 1,
+     "p": 6,
+     "t": 6,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "JobInvolvement = 1",
+      "EnvironmentSatisfaction = 1",
+      "BusinessTravel = Travel_Rarely"
+     ],
+     "classe": 1,
+     "p": 6,
+     "t": 6,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "WorkLifeBalance = 1",
+      "JobRole = Laboratory Technician",
+      "BusinessTravel = Travel_Rarely"
+     ],
+     "classe": 1,
+     "p": 6,
+     "t": 6,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "OverTime = Yes",
+      "MonthlyIncome = ≤2994",
+      "EnvironmentSatisfaction = 1",
+      "WorkLifeBalance = 3"
+     ],
+     "classe": 1,
+     "p": 5,
+     "t": 5,
+     "precisao_treino": 1.0
+    },
+    {
+     "conds": [
+      "RelationshipSatisfaction = 1",
+      "MonthlyIncome = ≤2994",
+      "JobInvolvement = 2",
+      "Age = ≤30"
+     ],
+     "classe": 1,
+     "p": 5,
+     "t": 5,
+     "precisao_treino": 1.0
+    }
+   ]
+  }
+ }
+}

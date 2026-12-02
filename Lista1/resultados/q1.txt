@@ -1,0 +1,100 @@
+======================================================================
+ID3
+[Renda?]  n=30 {'Alto': 10, 'Baixo': 11, 'Moderado': 9}
+  Renda = $0 a $15k:
+    => Alto  {'Alto': 7}
+  Renda = $15 a $35k:
+    [Faixa_Etaria?]  n=11 {'Alto': 3, 'Baixo': 1, 'Moderado': 7}
+      Faixa_Etaria = Adulto:
+        [Historia_Credito?]  n=4 {'Alto': 3, 'Baixo': 1}
+          Historia_Credito = Boa:
+            => Baixo  {'Baixo': 1}
+          Historia_Credito = Desconhecida:
+            => Alto  {'Alto': 1}
+          Historia_Credito = Ruim:
+            => Alto  {'Alto': 2}
+      Faixa_Etaria = Jovem:
+        => Moderado  {'Moderado': 7}
+  Renda = Acima de $35k:
+    [Historia_Credito?]  n=12 {'Baixo': 10, 'Moderado': 2}
+      Historia_Credito = Boa:
+        => Baixo  {'Baixo': 6}
+      Historia_Credito = Desconhecida:
+        => Baixo  {'Baixo': 4}
+      Historia_Credito = Ruim:
+        => Moderado  {'Moderado': 2}
+R1: SE Renda = $0 a $15k ENTÃO Risco = Alto   (cobre 7: {'Alto': 7})
+R2: SE Renda = $15 a $35k E Faixa_Etaria = Adulto E Historia_Credito = Boa ENTÃO Risco = Baixo   (cobre 1: {'Baixo': 1})
+R3: SE Renda = $15 a $35k E Faixa_Etaria = Adulto E Historia_Credito = Desconhecida ENTÃO Risco = Alto   (cobre 1: {'Alto': 1})
+R4: SE Renda = $15 a $35k E Faixa_Etaria = Adulto E Historia_Credito = Ruim ENTÃO Risco = Alto   (cobre 2: {'Alto': 2})
+R5: SE Renda = $15 a $35k E Faixa_Etaria = Jovem ENTÃO Risco = Moderado   (cobre 7: {'Moderado': 7})
+R6: SE Renda = Acima de $35k E Historia_Credito = Boa ENTÃO Risco = Baixo   (cobre 6: {'Baixo': 6})
+R7: SE Renda = Acima de $35k E Historia_Credito = Desconhecida ENTÃO Risco = Baixo   (cobre 4: {'Baixo': 4})
+R8: SE Renda = Acima de $35k E Historia_Credito = Ruim ENTÃO Risco = Moderado   (cobre 2: {'Moderado': 2})
+======================================================================
+C4.5
+[Renda?]  n=30 {'Alto': 10, 'Baixo': 11, 'Moderado': 9}
+  Renda = $0 a $15k:
+    => Alto  {'Alto': 7}
+  Renda = $15 a $35k:
+    [Faixa_Etaria?]  n=11 {'Alto': 3, 'Baixo': 1, 'Moderado': 7}
+      Faixa_Etaria = Adulto:
+        [Garantia?]  n=4 {'Alto': 3, 'Baixo': 1}
+          Garantia = Adequada:
+            => Baixo  {'Baixo': 1}
+          Garantia = Nenhuma:
+            => Alto  {'Alto': 3}
+      Faixa_Etaria = Jovem:
+        => Moderado  {'Moderado': 7}
+  Renda = Acima de $35k:
+    [Historia_Credito?]  n=12 {'Baixo': 10, 'Moderado': 2}
+      Historia_Credito = Boa:
+        => Baixo  {'Baixo': 6}
+      Historia_Credito = Desconhecida:
+        => Baixo  {'Baixo': 4}
+      Historia_Credito = Ruim:
+        => Moderado  {'Moderado': 2}
+R1: SE Renda = $0 a $15k ENTÃO Risco = Alto   (cobre 7: {'Alto': 7})
+R2: SE Renda = $15 a $35k E Faixa_Etaria = Adulto E Garantia = Adequada ENTÃO Risco = Baixo   (cobre 1: {'Baixo': 1})
+R3: SE Renda = $15 a $35k E Faixa_Etaria = Adulto E Garantia = Nenhuma ENTÃO Risco = Alto   (cobre 3: {'Alto': 3})
+R4: SE Renda = $15 a $35k E Faixa_Etaria = Jovem ENTÃO Risco = Moderado   (cobre 7: {'Moderado': 7})
+R5: SE Renda = Acima de $35k E Historia_Credito = Boa ENTÃO Risco = Baixo   (cobre 6: {'Baixo': 6})
+R6: SE Renda = Acima de $35k E Historia_Credito = Desconhecida ENTÃO Risco = Baixo   (cobre 4: {'Baixo': 4})
+R7: SE Renda = Acima de $35k E Historia_Credito = Ruim ENTÃO Risco = Moderado   (cobre 2: {'Moderado': 2})
+======================================================================
+CART
+[Renda?]  n=30 {'Alto': 10, 'Baixo': 11, 'Moderado': 9}
+  Renda ∈ {$0 a $15k, $15 a $35k}:
+    [Faixa_Etaria?]  n=18 {'Alto': 10, 'Baixo': 1, 'Moderado': 7}
+      Faixa_Etaria ∈ {Adulto, Maduro}:
+        [Historia_Credito?]  n=9 {'Alto': 8, 'Baixo': 1}
+          Historia_Credito ∈ {Boa}:
+            [Garantia?]  n=2 {'Alto': 1, 'Baixo': 1}
+              Garantia ∈ {Adequada}:
+                => Baixo  {'Baixo': 1}
+              Garantia ∈ {Nenhuma}:
+                => Alto  {'Alto': 1}
+          Historia_Credito ∈ {Desconhecida, Ruim}:
+            => Alto  {'Alto': 7}
+      Faixa_Etaria ∈ {Jovem}:
+        [Renda?]  n=9 {'Alto': 2, 'Moderado': 7}
+          Renda ∈ {$0 a $15k}:
+            => Alto  {'Alto': 2}
+          Renda ∈ {$15 a $35k}:
+            => Moderado  {'Moderado': 7}
+  Renda ∈ {Acima de $35k}:
+    [Historia_Credito?]  n=12 {'Baixo': 10, 'Moderado': 2}
+      Historia_Credito ∈ {Boa, Desconhecida}:
+        => Baixo  {'Baixo': 10}
+      Historia_Credito ∈ {Ruim}:
+        => Moderado  {'Moderado': 2}
+R1: SE Renda ∈ {$0 a $15k, $15 a $35k} E Faixa_Etaria ∈ {Adulto, Maduro} E Historia_Credito = Boa E Garantia = Adequada ENTÃO Risco = Baixo   (cobre 1: {'Baixo': 1})
+R2: SE Renda ∈ {$0 a $15k, $15 a $35k} E Faixa_Etaria ∈ {Adulto, Maduro} E Historia_Credito = Boa E Garantia = Nenhuma ENTÃO Risco = Alto   (cobre 1: {'Alto': 1})
+R3: SE Renda ∈ {$0 a $15k, $15 a $35k} E Faixa_Etaria ∈ {Adulto, Maduro} E Historia_Credito ∈ {Desconhecida, Ruim} ENTÃO Risco = Alto   (cobre 7: {'Alto': 7})
+R4: SE Renda = $0 a $15k E Faixa_Etaria = Jovem ENTÃO Risco = Alto   (cobre 2: {'Alto': 2})
+R5: SE Renda = $15 a $35k E Faixa_Etaria = Jovem ENTÃO Risco = Moderado   (cobre 7: {'Moderado': 7})
+R6: SE Renda = Acima de $35k E Historia_Credito ∈ {Boa, Desconhecida} ENTÃO Risco = Baixo   (cobre 10: {'Baixo': 10})
+R7: SE Renda = Acima de $35k E Historia_Credito = Ruim ENTÃO Risco = Moderado   (cobre 2: {'Moderado': 2})
+LOO ID3: acc=0.967 erros=['E28']
+LOO C4.5: acc=0.933 erros=['E23', 'E28']
+LOO CART: acc=0.933 erros=['E21', 'E28']

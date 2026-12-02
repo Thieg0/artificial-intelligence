@@ -1,0 +1,41 @@
+@relation risco_credito_ampliada
+
+@attribute Historia_Credito {'Boa','Desconhecida','Ruim'}
+@attribute Divida {'Alta','Baixa'}
+@attribute Garantia {'Adequada','Nenhuma'}
+@attribute Renda {'$0 a $15k','$15 a $35k','Acima de $35k'}
+@attribute Tempo_Emprego {'Curto','Longo','Medio'}
+@attribute Faixa_Etaria {'Adulto','Jovem','Maduro'}
+@attribute Risco {'Baixo','Moderado','Alto'}
+
+@data
+'Ruim','Alta','Nenhuma','$0 a $15k','Curto','Adulto','Alto'
+'Desconhecida','Alta','Nenhuma','$15 a $35k','Longo','Adulto','Alto'
+'Desconhecida','Baixa','Nenhuma','$15 a $35k','Curto','Jovem','Moderado'
+'Desconhecida','Baixa','Nenhuma','$0 a $15k','Longo','Adulto','Alto'
+'Desconhecida','Baixa','Nenhuma','Acima de $35k','Curto','Jovem','Baixo'
+'Desconhecida','Baixa','Adequada','Acima de $35k','Curto','Jovem','Baixo'
+'Ruim','Baixa','Nenhuma','$0 a $15k','Curto','Adulto','Alto'
+'Ruim','Baixa','Adequada','Acima de $35k','Longo','Adulto','Moderado'
+'Boa','Baixa','Nenhuma','Acima de $35k','Longo','Adulto','Baixo'
+'Boa','Alta','Adequada','Acima de $35k','Medio','Adulto','Baixo'
+'Boa','Alta','Nenhuma','$0 a $15k','Longo','Jovem','Alto'
+'Boa','Alta','Nenhuma','$15 a $35k','Curto','Jovem','Moderado'
+'Boa','Alta','Nenhuma','Acima de $35k','Medio','Maduro','Baixo'
+'Ruim','Alta','Nenhuma','$15 a $35k','Curto','Adulto','Alto'
+'Ruim','Baixa','Adequada','$15 a $35k','Longo','Jovem','Moderado'
+'Desconhecida','Alta','Adequada','$15 a $35k','Longo','Jovem','Moderado'
+'Boa','Baixa','Nenhuma','$15 a $35k','Longo','Jovem','Moderado'
+'Ruim','Baixa','Nenhuma','Acima de $35k','Curto','Adulto','Moderado'
+'Desconhecida','Alta','Nenhuma','$15 a $35k','Longo','Jovem','Moderado'
+'Boa','Alta','Adequada','$15 a $35k','Longo','Jovem','Moderado'
+'Ruim','Alta','Adequada','$0 a $15k','Longo','Adulto','Alto'
+'Desconhecida','Alta','Nenhuma','$0 a $15k','Longo','Jovem','Alto'
+'Ruim','Baixa','Nenhuma','$15 a $35k','Longo','Adulto','Alto'
+'Boa','Baixa','Nenhuma','$0 a $15k','Medio','Maduro','Alto'
+'Boa','Baixa','Adequada','Acima de $35k','Longo','Maduro','Baixo'
+'Desconhecida','Baixa','Adequada','Acima de $35k','Longo','Adulto','Baixo'
+'Boa','Alta','Adequada','Acima de $35k','Longo','Maduro','Baixo'
+'Boa','Baixa','Adequada','$15 a $35k','Medio','Adulto','Baixo'
+'Desconhecida','Baixa','Nenhuma','Acima de $35k','Medio','Maduro','Baixo'
+'Boa','Alta','Nenhuma','Acima de $35k','Medio','Jovem','Baixo'

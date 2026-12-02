@@ -1,0 +1,151 @@
+{
+  "nome": "animais",
+  "descricao": "Classificação de animais: da observação (penas, pelos, ovos...) à classe e à espécie.",
+  "objetivos": [
+    "animal",
+    "classe"
+  ],
+  "atributos": {
+    "tem_penas": {
+      "tipo": "booleano",
+      "rotulo": "tem penas",
+      "pergunta": "O animal tem penas?"
+    },
+    "amamenta": {
+      "tipo": "booleano",
+      "rotulo": "amamenta os filhotes",
+      "pergunta": "O animal amamenta os filhotes?"
+    },
+    "poe_ovos": {
+      "tipo": "booleano",
+      "rotulo": "põe ovos",
+      "pergunta": "O animal põe ovos?"
+    },
+    "tem_escamas": {
+      "tipo": "booleano",
+      "rotulo": "tem escamas",
+      "pergunta": "O animal tem escamas?"
+    },
+    "tem_nadadeiras": {
+      "tipo": "booleano",
+      "rotulo": "tem nadadeiras",
+      "pergunta": "O animal tem nadadeiras?"
+    },
+    "pele_umida": {
+      "tipo": "booleano",
+      "rotulo": "tem pele úmida",
+      "pergunta": "A pele do animal é úmida?"
+    },
+    "vive_na_agua": {
+      "tipo": "booleano",
+      "rotulo": "vive na água",
+      "pergunta": "O animal vive na água?"
+    },
+    "voa": {
+      "tipo": "booleano",
+      "rotulo": "voa",
+      "pergunta": "O animal voa?"
+    },
+    "come": {
+      "tipo": "enum",
+      "rotulo": "alimentação",
+      "pergunta": "Qual é a alimentação principal do animal?",
+      "valores": [
+        "carne",
+        "plantas",
+        "ambos"
+      ]
+    },
+    "porte": {
+      "tipo": "enum",
+      "rotulo": "porte",
+      "pergunta": "Qual é o porte do animal?",
+      "valores": [
+        "pequeno",
+        "medio",
+        "grande"
+      ]
+    },
+    "sangue_quente": {
+      "tipo": "booleano",
+      "rotulo": "tem sangue quente"
+    },
+    "classe": {
+      "tipo": "enum",
+      "rotulo": "classe do animal",
+      "valores": [
+        "ave",
+        "mamifero",
+        "peixe",
+        "reptil",
+        "anfibio"
+      ]
+    },
+    "animal": {
+      "tipo": "enum",
+      "rotulo": "animal",
+      "valores": [
+        "aguia",
+        "avestruz",
+        "pinguim",
+        "morcego",
+        "baleia",
+        "leao",
+        "tubarao",
+        "crocodilo",
+        "sapo"
+      ]
+    }
+  },
+  "fatos": {},
+  "regras": [
+    {
+      "texto": "R1: SE tem_penas = sim ENTÃO sangue_quente = sim"
+    },
+    {
+      "texto": "R2: SE amamenta = sim ENTÃO sangue_quente = sim"
+    },
+    {
+      "texto": "R3: SE tem_penas = sim E poe_ovos = sim ENTÃO classe = ave"
+    },
+    {
+      "texto": "R4: SE amamenta = sim ENTÃO classe = mamifero"
+    },
+    {
+      "texto": "R5: SE vive_na_agua = sim E tem_escamas = sim E tem_nadadeiras = sim ENTÃO classe = peixe"
+    },
+    {
+      "texto": "R6: SE tem_escamas = sim E vive_na_agua = nao E poe_ovos = sim ENTÃO classe = reptil"
+    },
+    {
+      "texto": "R7: SE pele_umida = sim E tem_escamas = nao E poe_ovos = sim ENTÃO classe = anfibio"
+    },
+    {
+      "texto": "R8: SE classe = ave E voa = sim E come = carne E porte = grande ENTÃO animal = aguia"
+    },
+    {
+      "texto": "R9: SE classe = ave E voa = nao E vive_na_agua = nao E porte = grande ENTÃO animal = avestruz"
+    },
+    {
+      "texto": "R10: SE classe = ave E voa = nao E vive_na_agua = sim ENTÃO animal = pinguim"
+    },
+    {
+      "texto": "R11: SE classe = mamifero E voa = sim ENTÃO animal = morcego"
+    },
+    {
+      "texto": "R12: SE classe = mamifero E vive_na_agua = sim E porte = grande ENTÃO animal = baleia"
+    },
+    {
+      "texto": "R13: SE classe = mamifero E come = carne E porte = grande E vive_na_agua = nao ENTÃO animal = leao"
+    },
+    {
+      "texto": "R14: SE classe = peixe E come = carne E porte = grande ENTÃO animal = tubarao"
+    },
+    {
+      "texto": "R15: SE classe = reptil E porte = grande E vive_na_agua = sim ENTÃO animal = crocodilo"
+    },
+    {
+      "texto": "R16: SE classe = anfibio E porte = pequeno ENTÃO animal = sapo"
+    }
+  ]
+}

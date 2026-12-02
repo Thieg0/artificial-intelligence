@@ -1,0 +1,284 @@
+{
+ "comparacao": [
+  {
+   "base": "diagnostico_computador",
+   "cenario": "cabo solto",
+   "tras": {
+    "perguntas": 2,
+    "disparos": 3,
+    "valor": "reconectar o cabo de energia"
+   },
+   "misto": {
+    "perguntas": 2,
+    "disparos": 3,
+    "valor": "reconectar o cabo de energia"
+   },
+   "frente": {
+    "perguntas": 0,
+    "disparos": 3,
+    "valor": "reconectar o cabo de energia"
+   },
+   "total_atributos_entrada": 12
+  },
+  {
+   "base": "diagnostico_computador",
+   "cenario": "fonte queimada",
+   "tras": {
+    "perguntas": 3,
+    "disparos": 3,
+    "valor": "desligar da tomada e trocar a fonte"
+   },
+   "misto": {
+    "perguntas": 3,
+    "disparos": 3,
+    "valor": "desligar da tomada e trocar a fonte"
+   },
+   "frente": {
+    "perguntas": 0,
+    "disparos": 3,
+    "valor": "desligar da tomada e trocar a fonte"
+   },
+   "total_atributos_entrada": 12
+  },
+  {
+   "base": "diagnostico_computador",
+   "cenario": "memória RAM",
+   "tras": {
+    "perguntas": 3,
+    "disparos": 4,
+    "valor": "reencaixar ou trocar os pentes de memória"
+   },
+   "misto": {
+    "perguntas": 3,
+    "disparos": 4,
+    "valor": "reencaixar ou trocar os pentes de memória"
+   },
+   "frente": {
+    "perguntas": 0,
+    "disparos": 4,
+    "valor": "reencaixar ou trocar os pentes de memória"
+   },
+   "total_atributos_entrada": 12
+  },
+  {
+   "base": "diagnostico_computador",
+   "cenario": "HD defeituoso",
+   "tras": {
+    "perguntas": 5,
+    "disparos": 3,
+    "valor": "fazer backup imediato e substituir o HD"
+   },
+   "misto": {
+    "perguntas": 5,
+    "disparos": 3,
+    "valor": "fazer backup imediato e substituir o HD"
+   },
+   "frente": {
+    "perguntas": 0,
+    "disparos": 3,
+    "valor": "fazer backup imediato e substituir o HD"
+   },
+   "total_atributos_entrada": 12
+  },
+  {
+   "base": "diagnostico_computador",
+   "cenario": "superaquecimento",
+   "tras": {
+    "perguntas": 6,
+    "disparos": 3,
+    "valor": "limpar poeira e trocar a pasta térmica"
+   },
+   "misto": {
+    "perguntas": 6,
+    "disparos": 3,
+    "valor": "limpar poeira e trocar a pasta térmica"
+   },
+   "frente": {
+    "perguntas": 0,
+    "disparos": 3,
+    "valor": "limpar poeira e trocar a pasta térmica"
+   },
+   "total_atributos_entrada": 12
+  },
+  {
+   "base": "diagnostico_computador",
+   "cenario": "excesso de programas",
+   "tras": {
+    "perguntas": 7,
+    "disparos": 3,
+    "valor": "desativar programas na inicialização e fazer limpeza"
+   },
+   "misto": {
+    "perguntas": 7,
+    "disparos": 3,
+    "valor": "desativar programas na inicialização e fazer limpeza"
+   },
+   "frente": {
+    "perguntas": 0,
+    "disparos": 3,
+    "valor": "desativar programas na inicialização e fazer limpeza"
+   },
+   "total_atributos_entrada": 12
+  },
+  {
+   "base": "animais",
+   "cenario": "águia",
+   "tras": {
+    "perguntas": 5,
+    "disparos": 2,
+    "valor": "aguia"
+   },
+   "misto": {
+    "perguntas": 5,
+    "disparos": 3,
+    "valor": "aguia"
+   },
+   "frente": {
+    "perguntas": 0,
+    "disparos": 3,
+    "valor": "aguia"
+   },
+   "total_atributos_entrada": 10
+  },
+  {
+   "base": "animais",
+   "cenario": "baleia",
+   "tras": {
+    "perguntas": 5,
+    "disparos": 2,
+    "valor": "baleia"
+   },
+   "misto": {
+    "perguntas": 5,
+    "disparos": 3,
+    "valor": "baleia"
+   },
+   "frente": {
+    "perguntas": 0,
+    "disparos": 3,
+    "valor": "baleia"
+   },
+   "total_atributos_entrada": 10
+  },
+  {
+   "base": "animais",
+   "cenario": "sapo",
+   "tras": {
+    "perguntas": 7,
+    "disparos": 2,
+    "valor": "sapo"
+   },
+   "misto": {
+    "perguntas": 7,
+    "disparos": 2,
+    "valor": "sapo"
+   },
+   "frente": {
+    "perguntas": 0,
+    "disparos": 2,
+    "valor": "sapo"
+   },
+   "total_atributos_entrada": 10
+  },
+  {
+   "base": "animais",
+   "cenario": "pinguim",
+   "tras": {
+    "perguntas": 4,
+    "disparos": 2,
+    "valor": "pinguim"
+   },
+   "misto": {
+    "perguntas": 4,
+    "disparos": 3,
+    "valor": "pinguim"
+   },
+   "frente": {
+    "perguntas": 0,
+    "disparos": 3,
+    "valor": "pinguim"
+   },
+   "total_atributos_entrada": 10
+  }
+ ],
+ "transcricao": [
+  "SISTEMA   Encadeamento para trás (guiado por objetivo). Objetivo: ação recomendada. Responda às perguntas; a qualquer momento pergunte «por quê?».",
+  "SISTEMA ? O computador liga (luzes acendem, ventoinhas giram)?",
+  "USUÁRIO   sim",
+  "SISTEMA ⇒ Deduzi alimentação elétrica = ok (regra R1).",
+  "SISTEMA ? O computador emite bipes ao ligar?",
+  "USUÁRIO   não",
+  "SISTEMA ? O monitor mostra alguma imagem?",
+  "USUÁRIO   sim",
+  "SISTEMA ? O sistema operacional chega a iniciar?",
+  "USUÁRIO   por quê?",
+  "Estou perguntando 'sistema inicia' porque preciso verificar a condição «sistema_inicia = nao» (condição 3 de 4) da regra R11.",
+  "  R11: SE alimentacao = ok E tela_mostra_imagem = sim E sistema_inicia = nao E barulho_hd = sim ENTÃO problema = HD defeituoso",
+  "Se R11 for satisfeita, poderei concluir: problema = HD defeituoso.",
+  "Isso é necessário para a condição «problema = HD defeituoso» da regra R21, que levaria a: acao_recomendada = fazer backup imediato e substituir o HD.",
+  "No fim das contas, estou tentando determinar o objetivo 'ação recomendada'.",
+  "USUÁRIO   não",
+  "SISTEMA ? O HD faz barulho de cliques?",
+  "USUÁRIO   sim",
+  "SISTEMA ⇒ Deduzi problema = HD defeituoso (regra R11).",
+  "SISTEMA ⇒ Deduzi ação recomendada = fazer backup imediato e substituir o HD (regra R21).",
+  "SISTEMA ✔ Conclusão: ação recomendada = fazer backup imediato e substituir o HD.",
+  "SISTEMA   Digite «como?» para ver como cheguei a isso, «por que não …?» para saber o que impediu uma conclusão, ou «reiniciar».",
+  "USUÁRIO   como?",
+  "• ação recomendada = fazer backup imediato e substituir o HD — concluído pela regra R21:",
+  "    R21: SE problema = HD defeituoso ENTÃO acao_recomendada = fazer backup imediato e substituir o HD",
+  "    porque:",
+  "    • problema = HD defeituoso — concluído pela regra R11:",
+  "        R11: SE alimentacao = ok E tela_mostra_imagem = sim E sistema_inicia = nao E barulho_hd = sim ENTÃO problema = HD defeituoso",
+  "        porque:",
+  "        • alimentação elétrica = ok — concluído pela regra R1:",
+  "            R1: SE liga = sim ENTÃO alimentacao = ok",
+  "            porque:",
+  "            • liga = sim — informado por você.",
+  "        • tela mostra imagem = sim — informado por você.",
+  "        • sistema inicia = nao — informado por você.",
+  "        • barulho no HD = sim — informado por você."
+ ],
+ "por_que_nao": {
+  "resultado": [
+   "Não consegui concluir «problema» com as informações disponíveis."
+  ],
+  "texto": [
+   "Não consegui concluir 'problema'. Regras candidatas:",
+   "  R4: SE alimentacao = cabo solto ENTÃO problema = cabo de energia desconectado",
+   "      - alimentacao = cabo solto: FALHOU (alimentacao = ok)",
+   "  R5: SE alimentacao = falha E cheiro_queimado = sim ENTÃO problema = fonte queimada",
+   "      - alimentacao = falha: FALHOU (alimentacao = ok)",
+   "      - cheiro_queimado = sim: desconhecido",
+   "  R6: SE alimentacao = falha E cheiro_queimado = nao ENTÃO problema = fonte defeituosa",
+   "      - alimentacao = falha: FALHOU (alimentacao = ok)",
+   "      - cheiro_queimado = nao: desconhecido",
+   "  R8: SE falha_hardware_basico = sim E padrao_bipes = contínuos ENTÃO problema = memória RAM",
+   "      - falha_hardware_basico = sim: desconhecido",
+   "      - padrao_bipes = contínuos: desconhecido",
+   "  R9: SE falha_hardware_basico = sim E padrao_bipes = um longo e dois curtos ENTÃO problema = placa de vídeo",
+   "      - falha_hardware_basico = sim: desconhecido",
+   "      - padrao_bipes = um longo e dois curtos: desconhecido",
+   "  R10: SE alimentacao = ok E emite_bipes = nao E tela_mostra_imagem = nao ENTÃO problema = cabo de vídeo ou monitor",
+   "      - alimentacao = ok: ok (alimentacao = ok)",
+   "      - emite_bipes = nao: ok (emite_bipes = nao)",
+   "      - tela_mostra_imagem = nao: FALHOU (tela_mostra_imagem = sim)",
+   "  R11: SE alimentacao = ok E tela_mostra_imagem = sim E sistema_inicia = nao E barulho_hd = sim ENTÃO problema = HD defeituoso",
+   "      - alimentacao = ok: ok (alimentacao = ok)",
+   "      - tela_mostra_imagem = sim: ok (tela_mostra_imagem = sim)",
+   "      - sistema_inicia = nao: FALHOU (sistema_inicia = sim)",
+   "      - barulho_hd = sim: desconhecido",
+   "  R12: SE sistema_inicia = nao E barulho_hd = nao E erro_disco = sim ENTÃO problema = sistema operacional corrompido",
+   "      - sistema_inicia = nao: FALHOU (sistema_inicia = sim)",
+   "      - barulho_hd = nao: desconhecido",
+   "      - erro_disco = sim: desconhecido",
+   "  R13: SE reinicia_sozinho = sim E temperatura_alta = sim ENTÃO problema = superaquecimento",
+   "      - reinicia_sozinho = sim: FALHOU (reinicia_sozinho = nao)",
+   "      - temperatura_alta = sim: desconhecido",
+   "  R14: SE sistema_inicia = sim E lento = sim E temperatura_alta = nao ENTÃO problema = excesso de programas",
+   "      - sistema_inicia = sim: ok (sistema_inicia = sim)",
+   "      - lento = sim: FALHOU (lento = nao)",
+   "      - temperatura_alta = nao: desconhecido"
+  ]
+ }
+}

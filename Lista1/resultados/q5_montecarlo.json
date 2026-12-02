@@ -1,0 +1,38 @@
+{
+ "diagnostico_computador": {
+  "n": 1000,
+  "entradas": 12,
+  "media_tras": 3.172,
+  "media_misto": 3.172,
+  "menos": 0,
+  "mais": 0,
+  "igual": 1000,
+  "dif_res": 0,
+  "concl_tras": 958,
+  "concl_misto": 958
+ },
+ "animais": {
+  "n": 1000,
+  "entradas": 10,
+  "media_tras": 5.111,
+  "media_misto": 5.111,
+  "menos": 0,
+  "mais": 0,
+  "igual": 1000,
+  "dif_res": 0,
+  "concl_tras": 362,
+  "concl_misto": 362
+ },
+ "risco_credito": {
+  "n": 1000,
+  "entradas": 4,
+  "media_tras": 1.76,
+  "media_misto": 1.76,
+  "menos": 0,
+  "mais": 0,
+  "igual": 1000,
+  "dif_res": 0,
+  "concl_tras": 889,
+  "concl_misto": 889
+ }
+}

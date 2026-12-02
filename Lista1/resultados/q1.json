@@ -1,0 +1,1224 @@
+{
+ "n": 30,
+ "dist": {
+  "Alto": 10,
+  "Baixo": 11,
+  "Moderado": 9
+ },
+ "entropia_raiz": 1.5801454700463617,
+ "gini_raiz": 0.6644444444444445,
+ "ID3": {
+  "arvore": [
+   "[Renda?]  n=30 {'Alto': 10, 'Baixo': 11, 'Moderado': 9}",
+   "  Renda = $0 a $15k:",
+   "    => Alto  {'Alto': 7}",
+   "  Renda = $15 a $35k:",
+   "    [Faixa_Etaria?]  n=11 {'Alto': 3, 'Baixo': 1, 'Moderado': 7}",
+   "      Faixa_Etaria = Adulto:",
+   "        [Historia_Credito?]  n=4 {'Alto': 3, 'Baixo': 1}",
+   "          Historia_Credito = Boa:",
+   "            => Baixo  {'Baixo': 1}",
+   "          Historia_Credito = Desconhecida:",
+   "            => Alto  {'Alto': 1}",
+   "          Historia_Credito = Ruim:",
+   "            => Alto  {'Alto': 2}",
+   "      Faixa_Etaria = Jovem:",
+   "        => Moderado  {'Moderado': 7}",
+   "  Renda = Acima de $35k:",
+   "    [Historia_Credito?]  n=12 {'Baixo': 10, 'Moderado': 2}",
+   "      Historia_Credito = Boa:",
+   "        => Baixo  {'Baixo': 6}",
+   "      Historia_Credito = Desconhecida:",
+   "        => Baixo  {'Baixo': 4}",
+   "      Historia_Credito = Ruim:",
+   "        => Moderado  {'Moderado': 2}"
+  ],
+  "regras": [
+   {
+    "conds": [
+     "Renda = $0 a $15k"
+    ],
+    "classe": "Alto",
+    "n": 7,
+    "dist": {
+     "Alto": 7
+    }
+   },
+   {
+    "conds": [
+     "Renda = $15 a $35k",
+     "Faixa_Etaria = Adulto",
+     "Historia_Credito = Boa"
+    ],
+    "classe": "Baixo",
+    "n": 1,
+    "dist": {
+     "Baixo": 1
+    }
+   },
+   {
+    "conds": [
+     "Renda = $15 a $35k",
+     "Faixa_Etaria = Adulto",
+     "Historia_Credito = Desconhecida"
+    ],
+    "classe": "Alto",
+    "n": 1,
+    "dist": {
+     "Alto": 1
+    }
+   },
+   {
+    "conds": [
+     "Renda = $15 a $35k",
+     "Faixa_Etaria = Adulto",
+     "Historia_Credito = Ruim"
+    ],
+    "classe": "Alto",
+    "n": 2,
+    "dist": {
+     "Alto": 2
+    }
+   },
+   {
+    "conds": [
+     "Renda = $15 a $35k",
+     "Faixa_Etaria = Jovem"
+    ],
+    "classe": "Moderado",
+    "n": 7,
+    "dist": {
+     "Moderado": 7
+    }
+   },
+   {
+    "conds": [
+     "Renda = Acima de $35k",
+     "Historia_Credito = Boa"
+    ],
+    "classe": "Baixo",
+    "n": 6,
+    "dist": {
+     "Baixo": 6
+    }
+   },
+   {
+    "conds": [
+     "Renda = Acima de $35k",
+     "Historia_Credito = Desconhecida"
+    ],
+    "classe": "Baixo",
+    "n": 4,
+    "dist": {
+     "Baixo": 4
+    }
+   },
+   {
+    "conds": [
+     "Renda = Acima de $35k",
+     "Historia_Credito = Ruim"
+    ],
+    "classe": "Moderado",
+    "n": 2,
+    "dist": {
+     "Moderado": 2
+    }
+   }
+  ],
+  "folhas": 8,
+  "profundidade": 3,
+  "acc_treino": 1.0,
+  "trace": [
+   {
+    "caminho": "raiz",
+    "n": 30,
+    "dist": {
+     "Alto": 10,
+     "Baixo": 11,
+     "Moderado": 9
+    },
+    "entropia": 1.5801454700463617,
+    "tabela": [
+     {
+      "attr": "Historia_Credito",
+      "ganho": 0.24820693604524235,
+      "split_info": 1.5655962303576019,
+      "razao": 0.15853828160313643
+     },
+     {
+      "attr": "Divida",
+      "ganho": 0.02907650419171226,
+      "split_info": 0.9967916319816366,
+      "razao": 0.029170092583850987
+     },
+     {
+      "attr": "Garantia",
+      "ganho": 0.12994581690446116,
+      "split_info": 0.9480782435939055,
+      "razao": 0.13706233402411186
+     },
+     {
+      "attr": "Renda",
+      "ganho": 0.8652239731055678,
+      "split_info": 1.549397853339606,
+      "razao": 0.5584259531795821
+     },
+     {
+      "attr": "Tempo_Emprego",
+      "ganho": 0.20111848614938466,
+      "split_info": 1.456564762130954,
+      "razao": 0.13807727014839238
+     },
+     {
+      "attr": "Faixa_Etaria",
+      "ganho": 0.2909104564478633,
+      "split_info": 1.4823937016443556,
+      "razao": 0.19624372130370552
+     }
+    ],
+    "escolhido": "Renda",
+    "regra": "maior Ganho"
+   },
+   {
+    "caminho": "raiz > Renda=$15 a $35k",
+    "n": 11,
+    "dist": {
+     "Alto": 3,
+     "Baixo": 1,
+     "Moderado": 7
+    },
+    "entropia": 1.2406705316766884,
+    "tabela": [
+     {
+      "attr": "Historia_Credito",
+      "ganho": 0.4002057591460947,
+      "split_info": 1.5726236638951638,
+      "razao": 0.2544828545660074
+     },
+     {
+      "attr": "Divida",
+      "ganho": 0.1166225338039355,
+      "split_info": 0.9940302114769565,
+      "razao": 0.1173229268662314
+     },
+     {
+      "attr": "Garantia",
+      "ganho": 0.31869694530611636,
+      "split_info": 0.9456603046006401,
+      "razao": 0.33700996410196643
+     },
+     {
+      "attr": "Tempo_Emprego",
+      "ganho": 0.44096766966488066,
+      "split_info": 1.2406705316766884,
+      "razao": 0.35542689086758633
+     },
+     {
+      "attr": "Faixa_Etaria",
+      "ganho": 0.9456603046006401,
+      "split_info": 0.9456603046006401,
+      "razao": 1.0
+     }
+    ],
+    "escolhido": "Faixa_Etaria",
+    "regra": "maior Ganho"
+   },
+   {
+    "caminho": "raiz > Renda=$15 a $35k > Faixa_Etaria=Adulto",
+    "n": 4,
+    "dist": {
+     "Alto": 3,
+     "Baixo": 1
+    },
+    "entropia": 0.8112781244591328,
+    "tabela": [
+     {
+      "attr": "Historia_Credito",
+      "ganho": 0.8112781244591328,
+      "split_info": 1.5,
+      "razao": 0.5408520829727552
+     },
+     {
+      "attr": "Divida",
+      "ganho": 0.31127812445913283,
+      "split_info": 1.0,
+      "razao": 0.31127812445913283
+     },
+     {
+      "attr": "Garantia",
+      "ganho": 0.8112781244591328,
+      "split_info": 0.8112781244591328,
+      "razao": 1.0
+     },
+     {
+      "attr": "Tempo_Emprego",
+      "ganho": 0.8112781244591328,
+      "split_info": 1.5,
+      "razao": 0.5408520829727552
+     }
+    ],
+    "escolhido": "Historia_Credito",
+    "regra": "maior Ganho"
+   },
+   {
+    "caminho": "raiz > Renda=Acima de $35k",
+    "n": 12,
+    "dist": {
+     "Baixo": 10,
+     "Moderado": 2
+    },
+    "entropia": 0.6500224216483541,
+    "tabela": [
+     {
+      "attr": "Historia_Credito",
+      "ganho": 0.6500224216483541,
+      "split_info": 1.4591479170272448,
+      "razao": 0.4454808275864585
+     },
+     {
+      "attr": "Divida",
+      "ganho": 0.10917033867559889,
+      "split_info": 0.9182958340544896,
+      "razao": 0.1188836261987452
+     },
+     {
+      "attr": "Garantia",
+      "ganho": 0.0,
+      "split_info": 1.0,
+      "razao": 0.0
+     },
+     {
+      "attr": "Tempo_Emprego",
+      "ganho": 0.11964509026499748,
+      "split_info": 1.5545851693377994,
+      "razao": 0.07696271174126937
+     },
+     {
+      "attr": "Faixa_Etaria",
+      "ganho": 0.24545967395890883,
+      "split_info": 1.5545851693377994,
+      "razao": 0.1578940020786808
+     }
+    ],
+    "escolhido": "Historia_Credito",
+    "regra": "maior Ganho"
+   }
+  ],
+  "loo": {
+   "acc": 0.9666666666666667,
+   "erros": [
+    "E28"
+   ]
+  },
+  "n_regras": 8,
+  "media_conds": 2.25,
+  "min_cobertura": 1,
+  "regras_cobertura1": 2
+ },
+ "C4.5": {
+  "arvore": [
+   "[Renda?]  n=30 {'Alto': 10, 'Baixo': 11, 'Moderado': 9}",
+   "  Renda = $0 a $15k:",
+   "    => Alto  {'Alto': 7}",
+   "  Renda = $15 a $35k:",
+   "    [Faixa_Etaria?]  n=11 {'Alto': 3, 'Baixo': 1, 'Moderado': 7}",
+   "      Faixa_Etaria = Adulto:",
+   "        [Garantia?]  n=4 {'Alto': 3, 'Baixo': 1}",
+   "          Garantia = Adequada:",
+   "            => Baixo  {'Baixo': 1}",
+   "          Garantia = Nenhuma:",
+   "            => Alto  {'Alto': 3}",
+   "      Faixa_Etaria = Jovem:",
+   "        => Moderado  {'Moderado': 7}",
+   "  Renda = Acima de $35k:",
+   "    [Historia_Credito?]  n=12 {'Baixo': 10, 'Moderado': 2}",
+   "      Historia_Credito = Boa:",
+   "        => Baixo  {'Baixo': 6}",
+   "      Historia_Credito = Desconhecida:",
+   "        => Baixo  {'Baixo': 4}",
+   "      Historia_Credito = Ruim:",
+   "        => Moderado  {'Moderado': 2}"
+  ],
+  "regras": [
+   {
+    "conds": [
+     "Renda = $0 a $15k"
+    ],
+    "classe": "Alto",
+    "n": 7,
+    "dist": {
+     "Alto": 7
+    }
+   },
+   {
+    "conds": [
+     "Renda = $15 a $35k",
+     "Faixa_Etaria = Adulto",
+     "Garantia = Adequada"
+    ],
+    "classe": "Baixo",
+    "n": 1,
+    "dist": {
+     "Baixo": 1
+    }
+   },
+   {
+    "conds": [
+     "Renda = $15 a $35k",
+     "Faixa_Etaria = Adulto",
+     "Garantia = Nenhuma"
+    ],
+    "classe": "Alto",
+    "n": 3,
+    "dist": {
+     "Alto": 3
+    }
+   },
+   {
+    "conds": [
+     "Renda = $15 a $35k",
+     "Faixa_Etaria = Jovem"
+    ],
+    "classe": "Moderado",
+    "n": 7,
+    "dist": {
+     "Moderado": 7
+    }
+   },
+   {
+    "conds": [
+     "Renda = Acima de $35k",
+     "Historia_Credito = Boa"
+    ],
+    "classe": "Baixo",
+    "n": 6,
+    "dist": {
+     "Baixo": 6
+    }
+   },
+   {
+    "conds": [
+     "Renda = Acima de $35k",
+     "Historia_Credito = Desconhecida"
+    ],
+    "classe": "Baixo",
+    "n": 4,
+    "dist": {
+     "Baixo": 4
+    }
+   },
+   {
+    "conds": [
+     "Renda = Acima de $35k",
+     "Historia_Credito = Ruim"
+    ],
+    "classe": "Moderado",
+    "n": 2,
+    "dist": {
+     "Moderado": 2
+    }
+   }
+  ],
+  "folhas": 7,
+  "profundidade": 3,
+  "acc_treino": 1.0,
+  "trace": [
+   {
+    "caminho": "raiz",
+    "n": 30,
+    "dist": {
+     "Alto": 10,
+     "Baixo": 11,
+     "Moderado": 9
+    },
+    "entropia": 1.5801454700463617,
+    "tabela": [
+     {
+      "attr": "Historia_Credito",
+      "ganho": 0.24820693604524235,
+      "split_info": 1.5655962303576019,
+      "razao": 0.15853828160313643
+     },
+     {
+      "attr": "Divida",
+      "ganho": 0.02907650419171226,
+      "split_info": 0.9967916319816366,
+      "razao": 0.029170092583850987
+     },
+     {
+      "attr": "Garantia",
+      "ganho": 0.12994581690446116,
+      "split_info": 0.9480782435939055,
+      "razao": 0.13706233402411186
+     },
+     {
+      "attr": "Renda",
+      "ganho": 0.8652239731055678,
+      "split_info": 1.549397853339606,
+      "razao": 0.5584259531795821
+     },
+     {
+      "attr": "Tempo_Emprego",
+      "ganho": 0.20111848614938466,
+      "split_info": 1.456564762130954,
+      "razao": 0.13807727014839238
+     },
+     {
+      "attr": "Faixa_Etaria",
+      "ganho": 0.2909104564478633,
+      "split_info": 1.4823937016443556,
+      "razao": 0.19624372130370552
+     }
+    ],
+    "escolhido": "Renda",
+    "regra": "Ganho >= média (0.2941) e maior Razão de Ganho"
+   },
+   {
+    "caminho": "raiz > Renda=$15 a $35k",
+    "n": 11,
+    "dist": {
+     "Alto": 3,
+     "Baixo": 1,
+     "Moderado": 7
+    },
+    "entropia": 1.2406705316766884,
+    "tabela": [
+     {
+      "attr": "Historia_Credito",
+      "ganho": 0.4002057591460947,
+      "split_info": 1.5726236638951638,
+      "razao": 0.2544828545660074
+     },
+     {
+      "attr": "Divida",
+      "ganho": 0.1166225338039355,
+      "split_info": 0.9940302114769565,
+      "razao": 0.1173229268662314
+     },
+     {
+      "attr": "Garantia",
+      "ganho": 0.31869694530611636,
+      "split_info": 0.9456603046006401,
+      "razao": 0.33700996410196643
+     },
+     {
+      "attr": "Tempo_Emprego",
+      "ganho": 0.44096766966488066,
+      "split_info": 1.2406705316766884,
+      "razao": 0.35542689086758633
+     },
+     {
+      "attr": "Faixa_Etaria",
+      "ganho": 0.9456603046006401,
+      "split_info": 0.9456603046006401,
+      "razao": 1.0
+     }
+    ],
+    "escolhido": "Faixa_Etaria",
+    "regra": "Ganho >= média (0.4444) e maior Razão de Ganho"
+   },
+   {
+    "caminho": "raiz > Renda=$15 a $35k > Faixa_Etaria=Adulto",
+    "n": 4,
+    "dist": {
+     "Alto": 3,
+     "Baixo": 1
+    },
+    "entropia": 0.8112781244591328,
+    "tabela": [
+     {
+      "attr": "Historia_Credito",
+      "ganho": 0.8112781244591328,
+      "split_info": 1.5,
+      "razao": 0.5408520829727552
+     },
+     {
+      "attr": "Divida",
+      "ganho": 0.31127812445913283,
+      "split_info": 1.0,
+      "razao": 0.31127812445913283
+     },
+     {
+      "attr": "Garantia",
+      "ganho": 0.8112781244591328,
+      "split_info": 0.8112781244591328,
+      "razao": 1.0
+     },
+     {
+      "attr": "Tempo_Emprego",
+      "ganho": 0.8112781244591328,
+      "split_info": 1.5,
+      "razao": 0.5408520829727552
+     }
+    ],
+    "escolhido": "Garantia",
+    "regra": "Ganho >= média (0.6863) e maior Razão de Ganho"
+   },
+   {
+    "caminho": "raiz > Renda=Acima de $35k",
+    "n": 12,
+    "dist": {
+     "Baixo": 10,
+     "Moderado": 2
+    },
+    "entropia": 0.6500224216483541,
+    "tabela": [
+     {
+      "attr": "Historia_Credito",
+      "ganho": 0.6500224216483541,
+      "split_info": 1.4591479170272448,
+      "razao": 0.4454808275864585
+     },
+     {
+      "attr": "Divida",
+      "ganho": 0.10917033867559889,
+      "split_info": 0.9182958340544896,
+      "razao": 0.1188836261987452
+     },
+     {
+      "attr": "Garantia",
+      "ganho": 0.0,
+      "split_info": 1.0,
+      "razao": 0.0
+     },
+     {
+      "attr": "Tempo_Emprego",
+      "ganho": 0.11964509026499748,
+      "split_info": 1.5545851693377994,
+      "razao": 0.07696271174126937
+     },
+     {
+      "attr": "Faixa_Etaria",
+      "ganho": 0.24545967395890883,
+      "split_info": 1.5545851693377994,
+      "razao": 0.1578940020786808
+     }
+    ],
+    "escolhido": "Historia_Credito",
+    "regra": "Ganho >= média (0.2249) e maior Razão de Ganho"
+   }
+  ],
+  "loo": {
+   "acc": 0.9333333333333333,
+   "erros": [
+    "E23",
+    "E28"
+   ]
+  },
+  "n_regras": 7,
+  "media_conds": 2.142857142857143,
+  "min_cobertura": 1,
+  "regras_cobertura1": 1
+ },
+ "CART": {
+  "arvore": [
+   "[Renda?]  n=30 {'Alto': 10, 'Baixo': 11, 'Moderado': 9}",
+   "  Renda ∈ {$0 a $15k, $15 a $35k}:",
+   "    [Faixa_Etaria?]  n=18 {'Alto': 10, 'Baixo': 1, 'Moderado': 7}",
+   "      Faixa_Etaria ∈ {Adulto, Maduro}:",
+   "        [Historia_Credito?]  n=9 {'Alto': 8, 'Baixo': 1}",
+   "          Historia_Credito ∈ {Boa}:",
+   "            [Garantia?]  n=2 {'Alto': 1, 'Baixo': 1}",
+   "              Garantia ∈ {Adequada}:",
+   "                => Baixo  {'Baixo': 1}",
+   "              Garantia ∈ {Nenhuma}:",
+   "                => Alto  {'Alto': 1}",
+   "          Historia_Credito ∈ {Desconhecida, Ruim}:",
+   "            => Alto  {'Alto': 7}",
+   "      Faixa_Etaria ∈ {Jovem}:",
+   "        [Renda?]  n=9 {'Alto': 2, 'Moderado': 7}",
+   "          Renda ∈ {$0 a $15k}:",
+   "            => Alto  {'Alto': 2}",
+   "          Renda ∈ {$15 a $35k}:",
+   "            => Moderado  {'Moderado': 7}",
+   "  Renda ∈ {Acima de $35k}:",
+   "    [Historia_Credito?]  n=12 {'Baixo': 10, 'Moderado': 2}",
+   "      Historia_Credito ∈ {Boa, Desconhecida}:",
+   "        => Baixo  {'Baixo': 10}",
+   "      Historia_Credito ∈ {Ruim}:",
+   "        => Moderado  {'Moderado': 2}"
+  ],
+  "regras": [
+   {
+    "conds": [
+     "Renda ∈ {$0 a $15k, $15 a $35k}",
+     "Faixa_Etaria ∈ {Adulto, Maduro}",
+     "Historia_Credito = Boa",
+     "Garantia = Adequada"
+    ],
+    "classe": "Baixo",
+    "n": 1,
+    "dist": {
+     "Baixo": 1
+    }
+   },
+   {
+    "conds": [
+     "Renda ∈ {$0 a $15k, $15 a $35k}",
+     "Faixa_Etaria ∈ {Adulto, Maduro}",
+     "Historia_Credito = Boa",
+     "Garantia = Nenhuma"
+    ],
+    "classe": "Alto",
+    "n": 1,
+    "dist": {
+     "Alto": 1
+    }
+   },
+   {
+    "conds": [
+     "Renda ∈ {$0 a $15k, $15 a $35k}",
+     "Faixa_Etaria ∈ {Adulto, Maduro}",
+     "Historia_Credito ∈ {Desconhecida, Ruim}"
+    ],
+    "classe": "Alto",
+    "n": 7,
+    "dist": {
+     "Alto": 7
+    }
+   },
+   {
+    "conds": [
+     "Renda = $0 a $15k",
+     "Faixa_Etaria = Jovem"
+    ],
+    "classe": "Alto",
+    "n": 2,
+    "dist": {
+     "Alto": 2
+    }
+   },
+   {
+    "conds": [
+     "Renda = $15 a $35k",
+     "Faixa_Etaria = Jovem"
+    ],
+    "classe": "Moderado",
+    "n": 7,
+    "dist": {
+     "Moderado": 7
+    }
+   },
+   {
+    "conds": [
+     "Renda = Acima de $35k",
+     "Historia_Credito ∈ {Boa, Desconhecida}"
+    ],
+    "classe": "Baixo",
+    "n": 10,
+    "dist": {
+     "Baixo": 10
+    }
+   },
+   {
+    "conds": [
+     "Renda = Acima de $35k",
+     "Historia_Credito = Ruim"
+    ],
+    "classe": "Moderado",
+    "n": 2,
+    "dist": {
+     "Moderado": 2
+    }
+   }
+  ],
+  "folhas": 7,
+  "profundidade": 4,
+  "acc_treino": 1.0,
+  "trace": [
+   {
+    "caminho": "raiz",
+    "n": 30,
+    "dist": {
+     "Alto": 10,
+     "Baixo": 11,
+     "Moderado": 9
+    },
+    "gini": 0.6644444444444445,
+    "melhores": [
+     {
+      "attr": "Renda",
+      "esq": [
+       "$0 a $15k",
+       "$15 a $35k"
+      ],
+      "dir": [
+       "Acima de $35k"
+      ],
+      "gini": 0.43333333333333324
+     },
+     {
+      "attr": "Renda",
+      "esq": [
+       "$0 a $15k"
+      ],
+      "dir": [
+       "$15 a $35k",
+       "Acima de $35k"
+      ],
+      "gini": 0.4608695652173913
+     },
+     {
+      "attr": "Renda",
+      "esq": [
+       "$0 a $15k",
+       "Acima de $35k"
+      ],
+      "dir": [
+       "$15 a $35k"
+      ],
+      "gini": 0.5527910685805423
+     },
+     {
+      "attr": "Tempo_Emprego",
+      "esq": [
+       "Curto",
+       "Longo"
+      ],
+      "dir": [
+       "Medio"
+      ],
+      "gini": 0.5805555555555556
+     },
+     {
+      "attr": "Historia_Credito",
+      "esq": [
+       "Boa",
+       "Desconhecida"
+      ],
+      "dir": [
+       "Ruim"
+      ],
+      "gini": 0.5825757575757575
+     },
+     {
+      "attr": "Faixa_Etaria",
+      "esq": [
+       "Adulto",
+       "Maduro"
+      ],
+      "dir": [
+       "Jovem"
+      ],
+      "gini": 0.5833333333333333
+     }
+    ],
+    "escolhido": {
+     "attr": "Renda",
+     "esq": [
+      "$0 a $15k",
+      "$15 a $35k"
+     ],
+     "dir": [
+      "Acima de $35k"
+     ],
+     "gini": 0.43333333333333324
+    }
+   },
+   {
+    "caminho": "raiz > Renda em {$0 a $15k, $15 a $35k}",
+    "n": 18,
+    "dist": {
+     "Alto": 10,
+     "Baixo": 1,
+     "Moderado": 7
+    },
+    "gini": 0.537037037037037,
+    "melhores": [
+     {
+      "attr": "Faixa_Etaria",
+      "esq": [
+       "Adulto",
+       "Maduro"
+      ],
+      "dir": [
+       "Jovem"
+      ],
+      "gini": 0.2716049382716049
+     },
+     {
+      "attr": "Renda",
+      "esq": [
+       "$0 a $15k"
+      ],
+      "dir": [
+       "$15 a $35k"
+      ],
+      "gini": 0.3131313131313132
+     },
+     {
+      "attr": "Faixa_Etaria",
+      "esq": [
+       "Adulto"
+      ],
+      "dir": [
+       "Jovem",
+       "Maduro"
+      ],
+      "gini": 0.3305555555555556
+     },
+     {
+      "attr": "Garantia",
+      "esq": [
+       "Adequada"
+      ],
+      "dir": [
+       "Nenhuma"
+      ],
+      "gini": 0.46324786324786327
+     },
+     {
+      "attr": "Historia_Credito",
+      "esq": [
+       "Boa",
+       "Desconhecida"
+      ],
+      "dir": [
+       "Ruim"
+      ],
+      "gini": 0.47222222222222215
+     },
+     {
+      "attr": "Tempo_Emprego",
+      "esq": [
+       "Curto",
+       "Longo"
+      ],
+      "dir": [
+       "Medio"
+      ],
+      "gini": 0.4930555555555556
+     }
+    ],
+    "escolhido": {
+     "attr": "Faixa_Etaria",
+     "esq": [
+      "Adulto",
+      "Maduro"
+     ],
+     "dir": [
+      "Jovem"
+     ],
+     "gini": 0.2716049382716049
+    }
+   },
+   {
+    "caminho": "raiz > Renda em {$0 a $15k, $15 a $35k} > Faixa_Etaria em {Adulto, Maduro}",
+    "n": 9,
+    "dist": {
+     "Alto": 8,
+     "Baixo": 1
+    },
+    "gini": 0.19753086419753085,
+    "melhores": [
+     {
+      "attr": "Historia_Credito",
+      "esq": [
+       "Boa"
+      ],
+      "dir": [
+       "Desconhecida",
+       "Ruim"
+      ],
+      "gini": 0.1111111111111111
+     },
+     {
+      "attr": "Garantia",
+      "esq": [
+       "Adequada"
+      ],
+      "dir": [
+       "Nenhuma"
+      ],
+      "gini": 0.1111111111111111
+     },
+     {
+      "attr": "Tempo_Emprego",
+      "esq": [
+       "Curto",
+       "Longo"
+      ],
+      "dir": [
+       "Medio"
+      ],
+      "gini": 0.1111111111111111
+     },
+     {
+      "attr": "Historia_Credito",
+      "esq": [
+       "Boa",
+       "Desconhecida"
+      ],
+      "dir": [
+       "Ruim"
+      ],
+      "gini": 0.16666666666666666
+     },
+     {
+      "attr": "Renda",
+      "esq": [
+       "$0 a $15k"
+      ],
+      "dir": [
+       "$15 a $35k"
+      ],
+      "gini": 0.16666666666666666
+     },
+     {
+      "attr": "Divida",
+      "esq": [
+       "Alta"
+      ],
+      "dir": [
+       "Baixa"
+      ],
+      "gini": 0.1777777777777777
+     }
+    ],
+    "escolhido": {
+     "attr": "Historia_Credito",
+     "esq": [
+      "Boa"
+     ],
+     "dir": [
+      "Desconhecida",
+      "Ruim"
+     ],
+     "gini": 0.1111111111111111
+    }
+   },
+   {
+    "caminho": "raiz > Renda em {$0 a $15k, $15 a $35k} > Faixa_Etaria em {Adulto, Maduro} > Historia_Credito em {Boa}",
+    "n": 2,
+    "dist": {
+     "Alto": 1,
+     "Baixo": 1
+    },
+    "gini": 0.5,
+    "melhores": [
+     {
+      "attr": "Garantia",
+      "esq": [
+       "Adequada"
+      ],
+      "dir": [
+       "Nenhuma"
+      ],
+      "gini": 0.0
+     },
+     {
+      "attr": "Renda",
+      "esq": [
+       "$0 a $15k"
+      ],
+      "dir": [
+       "$15 a $35k"
+      ],
+      "gini": 0.0
+     },
+     {
+      "attr": "Faixa_Etaria",
+      "esq": [
+       "Adulto"
+      ],
+      "dir": [
+       "Maduro"
+      ],
+      "gini": 0.0
+     }
+    ],
+    "escolhido": {
+     "attr": "Garantia",
+     "esq": [
+      "Adequada"
+     ],
+     "dir": [
+      "Nenhuma"
+     ],
+     "gini": 0.0
+    }
+   },
+   {
+    "caminho": "raiz > Renda em {$0 a $15k, $15 a $35k} > Faixa_Etaria em {Jovem}",
+    "n": 9,
+    "dist": {
+     "Alto": 2,
+     "Moderado": 7
+    },
+    "gini": 0.345679012345679,
+    "melhores": [
+     {
+      "attr": "Renda",
+      "esq": [
+       "$0 a $15k"
+      ],
+      "dir": [
+       "$15 a $35k"
+      ],
+      "gini": 0.0
+     },
+     {
+      "attr": "Divida",
+      "esq": [
+       "Alta"
+      ],
+      "dir": [
+       "Baixa"
+      ],
+      "gini": 0.2962962962962963
+     },
+     {
+      "attr": "Garantia",
+      "esq": [
+       "Adequada"
+      ],
+      "dir": [
+       "Nenhuma"
+      ],
+      "gini": 0.2962962962962963
+     },
+     {
+      "attr": "Tempo_Emprego",
+      "esq": [
+       "Curto"
+      ],
+      "dir": [
+       "Longo"
+      ],
+      "gini": 0.3174603174603175
+     },
+     {
+      "attr": "Historia_Credito",
+      "esq": [
+       "Boa",
+       "Desconhecida"
+      ],
+      "dir": [
+       "Ruim"
+      ],
+      "gini": 0.3333333333333333
+     },
+     {
+      "attr": "Historia_Credito",
+      "esq": [
+       "Boa"
+      ],
+      "dir": [
+       "Desconhecida",
+       "Ruim"
+      ],
+      "gini": 0.34444444444444433
+     }
+    ],
+    "escolhido": {
+     "attr": "Renda",
+     "esq": [
+      "$0 a $15k"
+     ],
+     "dir": [
+      "$15 a $35k"
+     ],
+     "gini": 0.0
+    }
+   },
+   {
+    "caminho": "raiz > Renda em {Acima de $35k}",
+    "n": 12,
+    "dist": {
+     "Baixo": 10,
+     "Moderado": 2
+    },
+    "gini": 0.2777777777777777,
+    "melhores": [
+     {
+      "attr": "Historia_Credito",
+      "esq": [
+       "Boa",
+       "Desconhecida"
+      ],
+      "dir": [
+       "Ruim"
+      ],
+      "gini": 0.0
+     },
+     {
+      "attr": "Faixa_Etaria",
+      "esq": [
+       "Adulto"
+      ],
+      "dir": [
+       "Jovem",
+       "Maduro"
+      ],
+      "gini": 0.2
+     },
+     {
+      "attr": "Historia_Credito",
+      "esq": [
+       "Boa"
+      ],
+      "dir": [
+       "Desconhecida",
+       "Ruim"
+      ],
+      "gini": 0.2222222222222222
+     },
+     {
+      "attr": "Historia_Credito",
+      "esq": [
+       "Boa",
+       "Ruim"
+      ],
+      "dir": [
+       "Desconhecida"
+      ],
+      "gini": 0.25
+     },
+     {
+      "attr": "Divida",
+      "esq": [
+       "Alta"
+      ],
+      "dir": [
+       "Baixa"
+      ],
+      "gini": 0.25
+     },
+     {
+      "attr": "Tempo_Emprego",
+      "esq": [
+       "Curto",
+       "Longo"
+      ],
+      "dir": [
+       "Medio"
+      ],
+      "gini": 0.25
+     }
+    ],
+    "escolhido": {
+     "attr": "Historia_Credito",
+     "esq": [
+      "Boa",
+      "Desconhecida"
+     ],
+     "dir": [
+      "Ruim"
+     ],
+     "gini": 0.0
+    }
+   }
+  ],
+  "loo": {
+   "acc": 0.9333333333333333,
+   "erros": [
+    "E21",
+    "E28"
+   ]
+  },
+  "n_regras": 7,
+  "media_conds": 2.7142857142857144,
+  "min_cobertura": 1,
+  "regras_cobertura1": 2
+ }
+}

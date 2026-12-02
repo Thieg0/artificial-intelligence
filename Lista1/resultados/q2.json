@@ -1,0 +1,148 @@
+{
+ "CART (gini)": {
+  "criterio": "gini",
+  "acc_treino": 1.0,
+  "loo": 0.8666666666666667,
+  "folhas": 7,
+  "profundidade": 4,
+  "texto": "|--- Renda_Acima de $35k <= 0.50\n|   |--- Faixa_Etaria_Jovem <= 0.50\n|   |   |--- Garantia_Nenhuma <= 0.50\n|   |   |   |--- Renda_$0 a $15k <= 0.50\n|   |   |   |   |--- class: Baixo\n|   |   |   |--- Renda_$0 a $15k >  0.50\n|   |   |   |   |--- class: Alto\n|   |   |--- Garantia_Nenhuma >  0.50\n|   |   |   |--- class: Alto\n|   |--- Faixa_Etaria_Jovem >  0.50\n|   |   |--- Renda_$0 a $15k <= 0.50\n|   |   |   |--- class: Moderado\n|   |   |--- Renda_$0 a $15k >  0.50\n|   |   |   |--- class: Alto\n|--- Renda_Acima de $35k >  0.50\n|   |--- Historia_Credito_Ruim <= 0.50\n|   |   |--- class: Baixo\n|   |--- Historia_Credito_Ruim >  0.50\n|   |   |--- class: Moderado\n",
+  "regras": [
+   {
+    "conds": [
+     "Renda ≠ Acima de $35k",
+     "Faixa_Etaria ≠ Jovem",
+     "Garantia ≠ Nenhuma",
+     "Renda ≠ $0 a $15k"
+    ],
+    "classe": "Baixo",
+    "n": 1
+   },
+   {
+    "conds": [
+     "Renda ≠ Acima de $35k",
+     "Faixa_Etaria ≠ Jovem",
+     "Garantia ≠ Nenhuma",
+     "Renda = $0 a $15k"
+    ],
+    "classe": "Alto",
+    "n": 1
+   },
+   {
+    "conds": [
+     "Renda ≠ Acima de $35k",
+     "Faixa_Etaria ≠ Jovem",
+     "Garantia = Nenhuma"
+    ],
+    "classe": "Alto",
+    "n": 7
+   },
+   {
+    "conds": [
+     "Renda ≠ Acima de $35k",
+     "Faixa_Etaria = Jovem",
+     "Renda ≠ $0 a $15k"
+    ],
+    "classe": "Moderado",
+    "n": 7
+   },
+   {
+    "conds": [
+     "Renda ≠ Acima de $35k",
+     "Faixa_Etaria = Jovem",
+     "Renda = $0 a $15k"
+    ],
+    "classe": "Alto",
+    "n": 2
+   },
+   {
+    "conds": [
+     "Renda = Acima de $35k",
+     "Historia_Credito ≠ Ruim"
+    ],
+    "classe": "Baixo",
+    "n": 10
+   },
+   {
+    "conds": [
+     "Renda = Acima de $35k",
+     "Historia_Credito = Ruim"
+    ],
+    "classe": "Moderado",
+    "n": 2
+   }
+  ]
+ },
+ "Ganho de informação (entropy)": {
+  "criterio": "entropy",
+  "acc_treino": 1.0,
+  "loo": 0.9,
+  "folhas": 7,
+  "profundidade": 4,
+  "texto": "|--- Renda_Acima de $35k <= 0.50\n|   |--- Faixa_Etaria_Jovem <= 0.50\n|   |   |--- Garantia_Nenhuma <= 0.50\n|   |   |   |--- Renda_$0 a $15k <= 0.50\n|   |   |   |   |--- class: Baixo\n|   |   |   |--- Renda_$0 a $15k >  0.50\n|   |   |   |   |--- class: Alto\n|   |   |--- Garantia_Nenhuma >  0.50\n|   |   |   |--- class: Alto\n|   |--- Faixa_Etaria_Jovem >  0.50\n|   |   |--- Renda_$0 a $15k <= 0.50\n|   |   |   |--- class: Moderado\n|   |   |--- Renda_$0 a $15k >  0.50\n|   |   |   |--- class: Alto\n|--- Renda_Acima de $35k >  0.50\n|   |--- Historia_Credito_Ruim <= 0.50\n|   |   |--- class: Baixo\n|   |--- Historia_Credito_Ruim >  0.50\n|   |   |--- class: Moderado\n",
+  "regras": [
+   {
+    "conds": [
+     "Renda ≠ Acima de $35k",
+     "Faixa_Etaria ≠ Jovem",
+     "Garantia ≠ Nenhuma",
+     "Renda ≠ $0 a $15k"
+    ],
+    "classe": "Baixo",
+    "n": 1
+   },
+   {
+    "conds": [
+     "Renda ≠ Acima de $35k",
+     "Faixa_Etaria ≠ Jovem",
+     "Garantia ≠ Nenhuma",
+     "Renda = $0 a $15k"
+    ],
+    "classe": "Alto",
+    "n": 1
+   },
+   {
+    "conds": [
+     "Renda ≠ Acima de $35k",
+     "Faixa_Etaria ≠ Jovem",
+     "Garantia = Nenhuma"
+    ],
+    "classe": "Alto",
+    "n": 7
+   },
+   {
+    "conds": [
+     "Renda ≠ Acima de $35k",
+     "Faixa_Etaria = Jovem",
+     "Renda ≠ $0 a $15k"
+    ],
+    "classe": "Moderado",
+    "n": 7
+   },
+   {
+    "conds": [
+     "Renda ≠ Acima de $35k",
+     "Faixa_Etaria = Jovem",
+     "Renda = $0 a $15k"
+    ],
+    "classe": "Alto",
+    "n": 2
+   },
+   {
+    "conds": [
+     "Renda = Acima de $35k",
+     "Historia_Credito ≠ Ruim"
+    ],
+    "classe": "Baixo",
+    "n": 10
+   },
+   {
+    "conds": [
+     "Renda = Acima de $35k",
+     "Historia_Credito = Ruim"
+    ],
+    "classe": "Moderado",
+    "n": 2
+   }
+  ]
+ }
+}

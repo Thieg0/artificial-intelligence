@@ -1,0 +1,81 @@
+{
+  "nome": "risco_credito",
+  "descricao": "Análise de risco de crédito. Regras extraídas da árvore C4.5 (questão 1 da lista).",
+  "objetivos": [
+    "risco"
+  ],
+  "atributos": {
+    "historia_credito": {
+      "tipo": "enum",
+      "rotulo": "história de crédito",
+      "pergunta": "Como é a história de crédito do cliente?",
+      "valores": [
+        "Boa",
+        "Desconhecida",
+        "Ruim"
+      ]
+    },
+    "garantia": {
+      "tipo": "enum",
+      "rotulo": "garantia",
+      "pergunta": "O cliente oferece garantia?",
+      "valores": [
+        "Nenhuma",
+        "Adequada"
+      ]
+    },
+    "renda": {
+      "tipo": "enum",
+      "rotulo": "renda",
+      "pergunta": "Em que faixa está a renda do cliente?",
+      "valores": [
+        "$0 a $15k",
+        "$15 a $35k",
+        "Acima de $35k"
+      ]
+    },
+    "faixa_etaria": {
+      "tipo": "enum",
+      "rotulo": "faixa etária",
+      "pergunta": "Qual a faixa etária do cliente?",
+      "valores": [
+        "Jovem",
+        "Adulto",
+        "Maduro"
+      ]
+    },
+    "risco": {
+      "tipo": "enum",
+      "rotulo": "risco de crédito",
+      "valores": [
+        "Baixo",
+        "Moderado",
+        "Alto"
+      ]
+    }
+  },
+  "fatos": {},
+  "regras": [
+    {
+      "texto": "R1: SE renda = $0 a $15k ENTÃO risco = Alto"
+    },
+    {
+      "texto": "R2: SE renda = $15 a $35k E faixa_etaria = Adulto E garantia = Adequada ENTÃO risco = Baixo"
+    },
+    {
+      "texto": "R3: SE renda = $15 a $35k E faixa_etaria = Adulto E garantia = Nenhuma ENTÃO risco = Alto"
+    },
+    {
+      "texto": "R4: SE renda = $15 a $35k E faixa_etaria = Jovem ENTÃO risco = Moderado"
+    },
+    {
+      "texto": "R5: SE renda = Acima de $35k E historia_credito = Boa ENTÃO risco = Baixo"
+    },
+    {
+      "texto": "R6: SE renda = Acima de $35k E historia_credito = Desconhecida ENTÃO risco = Baixo"
+    },
+    {
+      "texto": "R7: SE renda = Acima de $35k E historia_credito = Ruim ENTÃO risco = Moderado"
+    }
+  ]
+}

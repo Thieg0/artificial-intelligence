@@ -1,0 +1,194 @@
+{
+  "nome": "diagnostico_computador",
+  "descricao": "Diagnóstico de defeitos em computador desktop: sintomas → causa → ação recomendada.",
+  "objetivos": [
+    "problema",
+    "acao_recomendada"
+  ],
+  "atributos": {
+    "cabo_conectado": {
+      "tipo": "booleano",
+      "rotulo": "cabo de energia conectado",
+      "pergunta": "O cabo de energia está bem conectado na tomada e no computador?"
+    },
+    "liga": {
+      "tipo": "booleano",
+      "rotulo": "liga",
+      "pergunta": "O computador liga (luzes acendem, ventoinhas giram)?"
+    },
+    "cheiro_queimado": {
+      "tipo": "booleano",
+      "rotulo": "cheiro de queimado",
+      "pergunta": "Há cheiro de queimado vindo do computador?"
+    },
+    "emite_bipes": {
+      "tipo": "booleano",
+      "rotulo": "emite bipes",
+      "pergunta": "O computador emite bipes ao ligar?"
+    },
+    "padrao_bipes": {
+      "tipo": "enum",
+      "rotulo": "padrão dos bipes",
+      "pergunta": "Qual é o padrão dos bipes?",
+      "valores": [
+        "contínuos",
+        "um longo e dois curtos"
+      ]
+    },
+    "tela_mostra_imagem": {
+      "tipo": "booleano",
+      "rotulo": "tela mostra imagem",
+      "pergunta": "O monitor mostra alguma imagem?"
+    },
+    "sistema_inicia": {
+      "tipo": "booleano",
+      "rotulo": "sistema inicia",
+      "pergunta": "O sistema operacional chega a iniciar?"
+    },
+    "barulho_hd": {
+      "tipo": "booleano",
+      "rotulo": "barulho no HD",
+      "pergunta": "O HD faz barulho de cliques?"
+    },
+    "erro_disco": {
+      "tipo": "booleano",
+      "rotulo": "erro de disco",
+      "pergunta": "Aparece mensagem de erro de disco/sistema não encontrado?"
+    },
+    "reinicia_sozinho": {
+      "tipo": "booleano",
+      "rotulo": "reinicia sozinho",
+      "pergunta": "O computador reinicia ou desliga sozinho?"
+    },
+    "temperatura_alta": {
+      "tipo": "booleano",
+      "rotulo": "temperatura alta",
+      "pergunta": "O computador está muito quente?"
+    },
+    "lento": {
+      "tipo": "booleano",
+      "rotulo": "está lento",
+      "pergunta": "O computador está muito lento?"
+    },
+    "alimentacao": {
+      "tipo": "enum",
+      "rotulo": "alimentação elétrica",
+      "valores": [
+        "ok",
+        "cabo solto",
+        "falha"
+      ]
+    },
+    "falha_hardware_basico": {
+      "tipo": "booleano",
+      "rotulo": "falha de hardware básico"
+    },
+    "problema": {
+      "tipo": "enum",
+      "rotulo": "problema",
+      "valores": [
+        "cabo de energia desconectado",
+        "fonte queimada",
+        "fonte defeituosa",
+        "memória RAM",
+        "placa de vídeo",
+        "cabo de vídeo ou monitor",
+        "HD defeituoso",
+        "sistema operacional corrompido",
+        "superaquecimento",
+        "excesso de programas"
+      ]
+    },
+    "acao_recomendada": {
+      "tipo": "enum",
+      "rotulo": "ação recomendada",
+      "valores": [
+        "reconectar o cabo de energia",
+        "desligar da tomada e trocar a fonte",
+        "testar com outra fonte e trocar se necessário",
+        "reencaixar ou trocar os pentes de memória",
+        "reencaixar ou trocar a placa de vídeo",
+        "testar outro cabo ou monitor",
+        "fazer backup imediato e substituir o HD",
+        "reparar ou reinstalar o sistema",
+        "limpar poeira e trocar a pasta térmica",
+        "desativar programas na inicialização e fazer limpeza"
+      ]
+    }
+  },
+  "fatos": {},
+  "regras": [
+    {
+      "texto": "R1: SE liga = sim ENTÃO alimentacao = ok"
+    },
+    {
+      "texto": "R2: SE liga = nao E cabo_conectado = nao ENTÃO alimentacao = cabo solto"
+    },
+    {
+      "texto": "R3: SE liga = nao E cabo_conectado = sim ENTÃO alimentacao = falha"
+    },
+    {
+      "texto": "R4: SE alimentacao = cabo solto ENTÃO problema = cabo de energia desconectado"
+    },
+    {
+      "texto": "R5: SE alimentacao = falha E cheiro_queimado = sim ENTÃO problema = fonte queimada"
+    },
+    {
+      "texto": "R6: SE alimentacao = falha E cheiro_queimado = nao ENTÃO problema = fonte defeituosa"
+    },
+    {
+      "texto": "R7: SE alimentacao = ok E emite_bipes = sim ENTÃO falha_hardware_basico = sim"
+    },
+    {
+      "texto": "R8: SE falha_hardware_basico = sim E padrao_bipes = contínuos ENTÃO problema = memória RAM"
+    },
+    {
+      "texto": "R9: SE falha_hardware_basico = sim E padrao_bipes = um longo e dois curtos ENTÃO problema = placa de vídeo"
+    },
+    {
+      "texto": "R10: SE alimentacao = ok E emite_bipes = nao E tela_mostra_imagem = nao ENTÃO problema = cabo de vídeo ou monitor"
+    },
+    {
+      "texto": "R11: SE alimentacao = ok E tela_mostra_imagem = sim E sistema_inicia = nao E barulho_hd = sim ENTÃO problema = HD defeituoso"
+    },
+    {
+      "texto": "R12: SE sistema_inicia = nao E barulho_hd = nao E erro_disco = sim ENTÃO problema = sistema operacional corrompido"
+    },
+    {
+      "texto": "R13: SE reinicia_sozinho = sim E temperatura_alta = sim ENTÃO problema = superaquecimento"
+    },
+    {
+      "texto": "R14: SE sistema_inicia = sim E lento = sim E temperatura_alta = nao ENTÃO problema = excesso de programas"
+    },
+    {
+      "texto": "R15: SE problema = cabo de energia desconectado ENTÃO acao_recomendada = reconectar o cabo de energia"
+    },
+    {
+      "texto": "R16: SE problema = fonte queimada ENTÃO acao_recomendada = desligar da tomada e trocar a fonte"
+    },
+    {
+      "texto": "R17: SE problema = fonte defeituosa ENTÃO acao_recomendada = testar com outra fonte e trocar se necessário"
+    },
+    {
+      "texto": "R18: SE problema = memória RAM ENTÃO acao_recomendada = reencaixar ou trocar os pentes de memória"
+    },
+    {
+      "texto": "R19: SE problema = placa de vídeo ENTÃO acao_recomendada = reencaixar ou trocar a placa de vídeo"
+    },
+    {
+      "texto": "R20: SE problema = cabo de vídeo ou monitor ENTÃO acao_recomendada = testar outro cabo ou monitor"
+    },
+    {
+      "texto": "R21: SE problema = HD defeituoso ENTÃO acao_recomendada = fazer backup imediato e substituir o HD"
+    },
+    {
+      "texto": "R22: SE problema = sistema operacional corrompido ENTÃO acao_recomendada = reparar ou reinstalar o sistema"
+    },
+    {
+      "texto": "R23: SE problema = superaquecimento ENTÃO acao_recomendada = limpar poeira e trocar a pasta térmica"
+    },
+    {
+      "texto": "R24: SE problema = excesso de programas ENTÃO acao_recomendada = desativar programas na inicialização e fazer limpeza"
+    }
+  ]
+}

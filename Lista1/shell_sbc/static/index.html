@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shell de Sistema Baseado em Conhecimento</title>
+<link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+<header class="topo">
+  <div class="topo-in">
+    <h1>Shell SBC <span class="sub">sistema baseado em conhecimento</span></h1>
+    <nav class="abas" role="tablist">
+      <button class="aba ativa" data-aba="consulta" role="tab">Consulta</button>
+      <button class="aba" data-aba="editor" role="tab">Editor da base</button>
+      <button class="aba" data-aba="ajuda" role="tab">Ajuda</button>
+    </nav>
+  </div>
+</header>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<main>
+<!-- ======================= CONSULTA ======================= -->
+<section id="aba-consulta" class="painel">
+  <div class="barra card">
+    <label>Base
+      <select id="sel-base"></select>
+    </label>
+    <label>Estratégia
+      <select id="sel-modo">
+        <option value="tras">Para trás (guiada por objetivo)</option>
+        <option value="frente">Para frente (a partir dos fatos)</option>
+        <option value="misto">Mista (frente + trás)</option>
+      </select>
+    </label>
+    <label id="lab-objetivo">Objetivo
+      <select id="sel-objetivo"></select>
+    </label>
+    <button id="btn-iniciar" class="primario">Iniciar consulta</button>
+    <p id="desc-base" class="muted"></p>
+  </div>
+
+  <div class="duas-colunas">
+    <div class="card chat-card">
+      <div id="chat" class="chat" aria-live="polite">
+        <p class="vazio">Escolha uma base e uma estratégia e clique em <b>Iniciar consulta</b>.</p>
+      </div>
+      <form id="form-msg" class="linha-msg" autocomplete="off">
+        <input id="entrada" type="text" placeholder="Responda, informe fatos ou digite «por quê?», «como?», «ajuda»…" disabled>
+        <button class="primario" disabled>Enviar</button>
+      </form>
+    </div>
+
+    <aside class="lateral">
+      <div id="card-entradas" class="card escondido">
+        <h3>Fatos de entrada</h3>
+        <div id="form-entradas" class="grade-entradas"></div>
+        <div class="acoes">
+          <button id="btn-informar">Informar fatos</button>
+          <button id="btn-inferir" class="primario">Inferir</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="mini-abas">
+          <button class="mini ativa" data-mini="fatos">Fatos</button>
+          <button class="mini" data-mini="trilha">Trilha</button>
+          <button class="mini" data-mini="como">Como?</button>
+        </div>
+        <div id="mini-fatos" class="mini-corpo"></div>
+        <div id="mini-trilha" class="mini-corpo escondido"></div>
+        <div id="mini-como" class="mini-corpo escondido"><p class="muted">Clique em «como?» ao lado de um fato deduzido.</p></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ======================= EDITOR ======================= -->
+<section id="aba-editor" class="painel escondido">
+  <div class="barra card">
+    <label>Base
+      <select id="ed-base"></select>
+    </label>
+    <button id="ed-nova">Nova base</button>
+    <button id="ed-importar">Importar JSON</button>
+    <input id="ed-arquivo" type="file" accept=".json,application/json" class="escondido">
+    <button id="ed-exportar">Exportar JSON</button>
+    <button id="ed-excluir" class="perigo">Excluir base</button>
+  </div>
+
+  <div id="ed-corpo" class="escondido">
+    <div class="duas-colunas ed-colunas">
+      <div>
+        <div class="card">
+          <h3>Informações e objetivos</h3>
+          <label class="bloco">Descrição<textarea id="ed-desc" rows="2"></textarea></label>
+          <label class="bloco">Objetivos da consulta (atributos, separados por vírgula)
+            <input id="ed-obj" type="text"></label>
+          <button id="ed-salvar-info">Salvar</button>
+        </div>
+
+        <div class="card">
+          <h3>Regras <span class="muted">SE … ENTÃO …</span></h3>
+          <p class="muted pequeno">Sintaxe: <code>R1: SE tem_penas = sim E voa = sim ENTÃO classe = ave</code>.
+            Operadores: = != &lt; &lt;= &gt; &gt;=. Conectivo: <b>E</b> (maiúsculo). Valores com espaços são aceitos.</p>
+          <div id="ed-regras"></div>
+          <h4>Nova regra</h4>
+          <div class="regra nova">
+            <textarea id="nr-texto" rows="2" placeholder="R25: SE … ENTÃO …"></textarea>
+            <input id="nr-prio" type="number" value="0" title="Prioridade (maior dispara antes)">
+            <input id="nr-desc" type="text" placeholder="descrição (opcional)">
+            <button id="nr-add" class="primario">Adicionar</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3>Validação</h3>
+          <ul id="ed-valid" class="lista-valid"></ul>
+        </div>
+        <div class="card">
+          <h3>Fatos da base <span class="muted">(valem em toda consulta)</span></h3>
+          <div id="ed-fatos"></div>
+          <div class="linha-fato">
+            <input id="nf-attr" type="text" placeholder="atributo">
+            <input id="nf-valor" type="text" placeholder="valor">
+            <button id="nf-add">Adicionar</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Atributos <span class="muted">(rótulo, tipo, pergunta)</span></h3>
+          <div id="ed-attrs"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p id="ed-vazio" class="vazio">Selecione ou crie uma base.</p>
+</section>
+
+<!-- ======================= AJUDA ======================= -->
+<section id="aba-ajuda" class="painel escondido">
+  <div class="card texto">
+    <h2>Como usar</h2>
+    <p>O shell é <b>genérico</b>: não contém conhecimento de nenhum domínio. Uma aplicação surge quando uma
+      base de conhecimento (fatos + regras) é criada no <b>Editor</b> ou carregada.</p>
+    <h3>Estratégias de inferência</h3>
+    <ul>
+      <li><b>Para trás</b>: parte de um objetivo, procura regras que o concluem e pergunta ao usuário só o que for
+        necessário. É a mais econômica em perguntas.</li>
+      <li><b>Para frente</b>: parte dos fatos conhecidos e dispara todas as regras aplicáveis até não haver mais o que
+        deduzir. Útil quando o usuário já tem os dados.</li>
+      <li><b>Mista</b>: satura para frente com o que já se sabe e, depois de cada resposta, deduz de novo; por trás
+        continua perseguindo o objetivo. Reduz perguntas quando uma resposta permite várias deduções.</li>
+    </ul>
+    <h3>Explicação</h3>
+    <ul>
+      <li><b>Por quê?</b> — durante uma pergunta, mostra a cadeia de regras que levou a ela.</li>
+      <li><b>Como?</b> — mostra de onde veio um fato (usuário, base ou regra e suas premissas).</li>
+      <li><b>Por que não …?</b> — mostra o que impediu cada regra candidata.</li>
+      <li><b>Trilha</b> — registro cronológico de perguntas, respostas e disparos.</li>
+    </ul>
+    <h3>Diálogo</h3>
+    <p>Responda com <i>sim</i>, <i>não</i>, <i>não sei</i>, o número da opção ou o nome dela. Também pode contar fatos
+      em frases livres (ex.: «o animal tem penas e não voa»). Digite <i>ajuda</i> no chat para ver os comandos.</p>
+    <h3>Bases de exemplo</h3>
+    <ul>
+      <li><b>animais</b> — classificação de animais (classe e espécie), com encadeamento em dois níveis.</li>
+      <li><b>diagnostico_computador</b> — sintomas → causa → ação recomendada (cadeia de três níveis).</li>
+      <li><b>risco_credito</b> — regras extraídas da árvore C4.5 da questão 1 da lista.</li>
+    </ul>
+  </div>
+</section>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

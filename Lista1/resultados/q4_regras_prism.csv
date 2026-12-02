@@ -1,0 +1,75 @@
+n,SE,ENTAO_Attrition,positivos,cobertos,precisao_treino
+1,MaritalStatus = Single E OverTime = Yes E PercentSalaryHike = >18 E Education = 3,Yes,7,7,1.0
+2,JobRole = Sales Representative E WorkLifeBalance = 4,Yes,6,6,1.0
+3,JobInvolvement = 1 E EnvironmentSatisfaction = 1 E BusinessTravel = Travel_Rarely,Yes,6,6,1.0
+4,WorkLifeBalance = 1 E JobRole = Laboratory Technician E BusinessTravel = Travel_Rarely,Yes,6,6,1.0
+5,OverTime = Yes E MonthlyIncome = ≤2994 E EnvironmentSatisfaction = 1 E WorkLifeBalance = 3,Yes,5,5,1.0
+6,RelationshipSatisfaction = 1 E MonthlyIncome = ≤2994 E JobInvolvement = 2 E Age = ≤30,Yes,5,5,1.0
+7,JobInvolvement = 1 E EducationField = Marketing E PerformanceRating = 3,Yes,4,4,1.0
+8,EducationField = Human Resources E MaritalStatus = Divorced,Yes,4,4,1.0
+9,JobRole = Sales Representative E BusinessTravel = Travel_Frequently E MaritalStatus = Single,Yes,4,4,1.0
+10,"JobRole = Laboratory Technician E OverTime = Yes E TotalWorkingYears = ≤6 E HourlyRate = (47, 65]",Yes,4,4,1.0
+11,StockOptionLevel = 0 E YearsSinceLastPromotion = >3 E YearsInCurrentRole = ≤2 E JobRole = Research Scientist,Yes,4,4,1.0
+12,OverTime = Yes E MonthlyIncome = ≤2994 E JobInvolvement = 1 E Education = 4,Yes,3,3,1.0
+13,MaritalStatus = Single E WorkLifeBalance = 1 E NumCompaniesWorked = >4,Yes,3,3,1.0
+14,MonthlyIncome = ≤2994 E OverTime = Yes E DailyRate = ≤479 E BusinessTravel = Travel_Frequently,Yes,3,3,1.0
+15,OverTime = Yes E Age = ≤30 E TrainingTimesLastYear = >3 E JobInvolvement = 3,Yes,3,3,1.0
+16,MaritalStatus = Single E OverTime = Yes E EducationField = Marketing E NumCompaniesWorked = >4,Yes,3,3,1.0
+17,"MaritalStatus = Single E JobSatisfaction = 1 E YearsInCurrentRole = (2, 3] E JobInvolvement = 2",Yes,3,3,1.0
+18,JobRole = Sales Executive E StockOptionLevel = 3 E JobLevel = 3,Yes,3,3,1.0
+19,OverTime = Yes E DistanceFromHome = >14 E EducationField = Marketing E WorkLifeBalance = 3,Yes,3,3,1.0
+20,MaritalStatus = Single E JobSatisfaction = 2 E JobInvolvement = 4 E Gender = Female,Yes,3,3,1.0
+21,"MaritalStatus = Single E DailyRate = ≤479 E MonthlyRate = >21016 E YearsWithCurrManager = (2, 3]",Yes,3,3,1.0
+22,JobInvolvement = 1 E WorkLifeBalance = 1,Yes,2,2,1.0
+23,OverTime = Yes E Age = ≤30 E JobRole = Sales Representative,Yes,2,2,1.0
+24,OverTime = Yes E JobRole = Laboratory Technician E WorkLifeBalance = 1,Yes,2,2,1.0
+25,"OverTime = Yes E Age = ≤30 E NumCompaniesWorked = (1, 2]",Yes,2,2,1.0
+26,"OverTime = Yes E Age = ≤30 E NumCompaniesWorked = (2, 4] E Gender = Female",Yes,2,2,1.0
+27,MonthlyIncome = ≤2994 E Education = 5 E DailyRate = ≤479,Yes,2,2,1.0
+28,JobRole = Sales Representative E JobSatisfaction = 1 E EducationField = Marketing,Yes,2,2,1.0
+29,"JobRole = Laboratory Technician E RelationshipSatisfaction = 1 E WorkLifeBalance = 4 E Age = (30, 36]",Yes,2,2,1.0
+30,MaritalStatus = Single E JobRole = Sales Representative E RelationshipSatisfaction = 2,Yes,2,2,1.0
+31,JobRole = Laboratory Technician E Age = ≤30 E PerformanceRating = 4 E HourlyRate = ≤47,Yes,2,2,1.0
+32,RelationshipSatisfaction = 1 E BusinessTravel = Travel_Frequently E JobRole = Healthcare Representative,Yes,2,2,1.0
+33,JobRole = Sales Executive E WorkLifeBalance = 1 E JobInvolvement = 2,Yes,2,2,1.0
+34,JobRole = Laboratory Technician E OverTime = Yes E EducationField = Technical Degree E Age = ≤30,Yes,2,2,1.0
+35,JobRole = Sales Executive E JobInvolvement = 1 E DailyRate = ≤479,Yes,2,2,1.0
+36,MaritalStatus = Single E JobRole = Sales Representative E YearsSinceLastPromotion = ≤0 E EducationField = Medical,Yes,2,2,1.0
+37,EnvironmentSatisfaction = 1 E Department = Human Resources E EducationField = Technical Degree,Yes,2,2,1.0
+38,NumCompaniesWorked = >4 E JobSatisfaction = 1 E JobRole = Laboratory Technician E Age = ≤30,Yes,2,2,1.0
+39,OverTime = Yes E NumCompaniesWorked = >4 E JobRole = Manager E Gender = Male,Yes,2,2,1.0
+40,DistanceFromHome = >14 E EnvironmentSatisfaction = 1 E JobSatisfaction = 1 E EducationField = Life Sciences,Yes,2,2,1.0
+41,JobRole = Laboratory Technician E RelationshipSatisfaction = 1 E EnvironmentSatisfaction = 4 E MaritalStatus = Single,Yes,2,2,1.0
+42,"OverTime = Yes E DailyRate = (479, 805] E JobRole = Manufacturing Director E HourlyRate = (47, 65]",Yes,2,2,1.0
+43,MaritalStatus = Single E EnvironmentSatisfaction = 1 E WorkLifeBalance = 4 E HourlyRate = ≤47,Yes,2,2,1.0
+44,"OverTime = Yes E Education = 1 E RelationshipSatisfaction = 1 E DistanceFromHome = (2, 7]",Yes,2,2,1.0
+45,"DistanceFromHome = >14 E YearsSinceLastPromotion = (1, 3] E PerformanceRating = 4",Yes,2,2,1.0
+46,"PercentSalaryHike = (14, 18] E Education = 2 E RelationshipSatisfaction = 1 E DistanceFromHome = (2, 7]",Yes,2,2,1.0
+47,"NumCompaniesWorked = >4 E TotalWorkingYears = ≤6 E MonthlyRate = (14506, 21016] E DailyRate = (805, 1157]",Yes,2,2,1.0
+48,"JobSatisfaction = 1 E NumCompaniesWorked = >4 E StockOptionLevel = 0 E Age = (30, 36]",Yes,2,2,1.0
+49,"YearsSinceLastPromotion = >3 E DailyRate = (479, 805] E Age = >43 E MonthlyRate = (8053, 14506] E Gender = Male",Yes,2,2,1.0
+50,JobRole = Sales Representative E StockOptionLevel = 3,Yes,1,1,1.0
+51,JobRole = Laboratory Technician E JobLevel = 3 E DistanceFromHome = ≤2,Yes,1,1,1.0
+52,RelationshipSatisfaction = 1 E WorkLifeBalance = 4 E Education = 1,Yes,1,1,1.0
+53,MonthlyIncome = ≤2994 E EducationField = Human Resources E DistanceFromHome = >14,Yes,1,1,1.0
+54,StockOptionLevel = 0 E MaritalStatus = Divorced E EnvironmentSatisfaction = 2,Yes,1,1,1.0
+55,NumCompaniesWorked = >4 E EducationField = Other E BusinessTravel = Non-Travel,Yes,1,1,1.0
+56,JobRole = Laboratory Technician E MaritalStatus = Single E TotalWorkingYears = ≤6 E BusinessTravel = Non-Travel,Yes,1,1,1.0
+57,"NumCompaniesWorked = >4 E TotalWorkingYears = (10, 15] E YearsInCurrentRole = (2, 3]",Yes,1,1,1.0
+58,"EnvironmentSatisfaction = 1 E EducationField = Marketing E Age = (36, 43]",Yes,1,1,1.0
+59,RelationshipSatisfaction = 1 E WorkLifeBalance = 4 E StockOptionLevel = 2,Yes,1,1,1.0
+60,EnvironmentSatisfaction = 1 E WorkLifeBalance = 4 E EducationField = Marketing,Yes,1,1,1.0
+61,OverTime = Yes E RelationshipSatisfaction = 1 E EducationField = Technical Degree E Age = >43,Yes,1,1,1.0
+62,"DistanceFromHome = >14 E EnvironmentSatisfaction = 1 E EducationField = Other E Age = (30, 36]",Yes,1,1,1.0
+63,StockOptionLevel = 0 E YearsInCurrentRole = >7 E JobInvolvement = 1 E Department = Sales,Yes,1,1,1.0
+64,"MaritalStatus = Single E YearsInCurrentRole = >7 E JobInvolvement = 4 E Age = (30, 36]",Yes,1,1,1.0
+65,"PercentSalaryHike = (14, 18] E WorkLifeBalance = 1 E TrainingTimesLastYear = >3",Yes,1,1,1.0
+66,NumCompaniesWorked = >4 E JobRole = Healthcare Representative E BusinessTravel = Travel_Frequently,Yes,1,1,1.0
+67,JobRole = Laboratory Technician E TotalWorkingYears = ≤6 E Age = >43 E DistanceFromHome = >14,Yes,1,1,1.0
+68,JobLevel = 5 E MonthlyRate = >21016 E DailyRate = ≤479 E Department = Research & Development,Yes,1,1,1.0
+69,JobRole = Laboratory Technician E MonthlyRate = ≤8053 E Education = 2 E EnvironmentSatisfaction = 2,Yes,1,1,1.0
+70,EnvironmentSatisfaction = 3 E JobRole = Laboratory Technician E JobSatisfaction = 3 E Age = ≤30,Yes,1,1,1.0
+71,"PercentSalaryHike = ≤12 E BusinessTravel = Travel_Frequently E YearsSinceLastPromotion = (1, 3] E Age = (30, 36]",Yes,1,1,1.0
+72,"Age = (36, 43] E JobLevel = 4 E Education = 3 E EducationField = Life Sciences",Yes,1,1,1.0
+73,JobRole = Healthcare Representative E Education = 1 E EnvironmentSatisfaction = 2,Yes,1,1,1.0
+74,JobRole = Manufacturing Director E StockOptionLevel = 2 E EnvironmentSatisfaction = 3,Yes,1,1,1.0
